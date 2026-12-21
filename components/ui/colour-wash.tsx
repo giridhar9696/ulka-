@@ -227,9 +227,9 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
     </div>
   );
   const photo = (i: number, leaving: boolean) => (
-    <div key={leaving ? `out-${i}-${index}` : `in-${i}`} className={`wash-move absolute inset-0 overflow-hidden rounded-[14px] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55)] ${leaving ? "wash-leave" : ""}`} style={{ ["--dir" as string]: dir, animation: moving(leaving ? "wash-card-out" : "wash-card-in", leaving ? 0 : 60) }}>
+    <div key={leaving ? `out-${i}-${index}` : `in-${i}`} className={`wash-bottle wash-move absolute inset-0 overflow-visible ${leaving ? "wash-leave" : ""}`} style={{ ["--dir" as string]: dir, animation: moving(leaving ? "wash-card-out" : "wash-card-in", leaving ? 0 : 60) }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- swapped by hand */}
-      <img src={slides[i].src} alt={leaving ? "" : slides[i].alt} draggable={false} className="size-full object-cover" />
+      <img src={slides[i].src} alt={leaving ? "" : slides[i].alt} draggable={false} className="size-full object-contain bottle-cutout" />
     </div>
   );
 
@@ -270,7 +270,7 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
             <Swap index={index} prev={prev} delay={90} className="mt-1 text-[16px] leading-[22px]">
               {(i) => slides[i].caption ?? ""}
             </Swap>
-            {onSelect&&<button type="button" className="wash-discover pointer-events-auto" onClick={()=>{manualPause.current=true;state.current.timer?.pause();onSelect(slide)}}>Discover fragrance</button>}
+            {onSelect&&<button type="button" className="wash-discover pointer-events-auto" onClick={()=>{manualPause.current=true;state.current.timer?.pause();onSelect(slide)}}><span className="wash-button-copy"><span>Discover fragrance</span><span aria-hidden="true">Discover fragrance</span></span><span className="wash-button-arrow" aria-hidden="true">↗</span></button>}
           </div>
           <div className="pointer-events-auto flex items-center gap-3">
             {[-1, 1].map((d) => (

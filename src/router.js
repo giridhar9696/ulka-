@@ -47,9 +47,14 @@
     main.dataset.page=currentRoute.page;main.setAttribute('aria-label',currentRoute.label);
     document.body.dataset.screen=currentRoute.page==='home'?'home':currentRoute.page==='about'?'about':'shop';
     document.body.dataset.route=currentRoute.path;
+    document.body.classList.toggle('personal-route',['wishlist','cart'].includes(currentRoute.page));
     window.ulkaPageConfig={category:currentRoute.category,fixedCategory:currentRoute.page==='unisex',featured:currentRoute.page==='home'};
     if(currentRoute.page==='product'){
       window.ulkaRenderProductPage?.(currentRoute.productSlug);
+    }else if(currentRoute.page==='wishlist'){
+      window.ulkaRenderWishlist?.();
+    }else if(currentRoute.page==='cart'){
+      window.ulkaRenderCartPage?.();
     }else{
       render(currentRoute.page==='home'?'All':currentRoute.filter);
     }

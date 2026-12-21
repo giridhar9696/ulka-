@@ -27,5 +27,21 @@
     "icon": "unisex",
     "title": "Unisex Perfumes — ULKA",
     "category": "Unisex"
+  },
+  {
+    "path": "/wishlist",
+    "page": "wishlist",
+    "label": "Wishlist",
+    "icon": "collections",
+    "title": "Wishlist — ULKA",
+    "navigation": false
+  },
+  {
+    "path": "/cart",
+    "page": "cart",
+    "label": "Cart",
+    "icon": "collections",
+    "title": "Your bag — ULKA",
+    "navigation": false
   }
 ]

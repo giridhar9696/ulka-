@@ -1,27 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover ULKA. Three unisex 50 ml Extrait de Parfum signatures in a black and white collection."><title>ULKA — Beyond Fashion</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&display=swap"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/navigation.css"><link rel="stylesheet" href="/src/hero-navigation.css"><link rel="stylesheet" href="/src/hero-video.css"><link rel="stylesheet" href="/src/brand-intro.css"><link rel="stylesheet" href="/src/routing.css"><link rel="stylesheet" href="/src/redesign.css"><link rel="stylesheet" href="/src/commerce.css"><script data-ulka-intro-bootstrap>
-// Browser-only entry decision; also replaces the old initial circle splash.
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover ULKA. Three unisex 50 ml Extrait de Parfum signatures in a black and white collection."><title>ULKA — Beyond Fashion</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant+Garamond:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&display=swap"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/navigation.css"><link rel="stylesheet" href="/src/hero-navigation.css"><link rel="stylesheet" href="/src/hero-video.css"><link rel="stylesheet" href="/src/brand-intro.css"><link rel="stylesheet" href="/src/routing.css"><link rel="stylesheet" href="/src/redesign.css"><link rel="stylesheet" href="/src/commerce.css"><script data-ulka-intro-bootstrap>
 (() => {
-  window.ulkaIntroOwnsEntry=true;
-  const navigation=window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
-  let seen=Boolean(window.ulkaIntroSeen);
-  try{seen=seen||sessionStorage.getItem('ulka.brand-intro.seen.v1')==='1'}catch{}
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.ulkaIntroEligible=!reduced&&navigation!=='back_forward'&&(navigation==='reload'||(!seen&&(!location.hash||location.hash==='#')));
+ window.ulkaIntroOwnsEntry=true;
+ window.ulkaIntroEligible=location.pathname==='/' && performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(window.ulkaIntroEligible)document.documentElement.dataset.entry='waiting';
 })();
 
-</script></head><body><template id="ulka-intro-template"><div id="ulka-brand-intro" class="ulka-brand-intro" aria-hidden="true"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ulka-intro-sharpen"><feConvolveMatrix order="3" kernelMatrix="0 -0.42 0 -0.42 2.68 -0.42 0 -0.42 0" divisor="1" preserveAlpha="true"/></filter></defs></svg><video src="/videos/ulka-intro.mp4" autoplay muted playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback></video></div></template><header class="hero-nav"><a class="nav-logo" href="/" aria-label="ULKA home — Beyond Fashion"><svg class="ulka-wordmark-svg" viewBox="0 0 184 44" fill="currentColor" aria-hidden="true"><path d="M2 2H7.6V27C7.6 36.2 12.6 40.2 19.2 40.2C26.4 40.2 33.4 36.2 33.4 27V2H35.3V27C35.3 37.8 27.6 42.2 19 42.2C9.2 42.2 2 37.4 2 27V2Z"/><path d="M49 2H54.6V40.2H81V42H49V2Z"/><path d="M91 2H96.6V21.5L122.2 2H124.8L105.6 17.6L129 42H122.8L101.6 19.8L96.6 24V42H91V2Z"/><path d="M157.5 2H163.2L181 42H174.8L158.8 5.5L140.6 42H138.5L157.5 2ZM147.2 26H168.7V27.6H147.2V26Z"/></svg><span class="sr-only">ULKA</span><small>BEYOND FASHION</small></a><div id="symbol-navigation"><nav id="primary-nav" class="symbol-nav" aria-label="Fragrance navigation"><a class="dock-item" data-nav-index="0" aria-label="Home" title="Home" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="dock-label" aria-hidden="true">Home</span></a><a class="dock-item" data-nav-index="1" aria-label="About" title="About" href="/about"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span class="dock-label" aria-hidden="true">About</span></a><a class="dock-item" data-nav-index="2" aria-label="Collections" title="Collections" href="/collections"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span class="dock-label" aria-hidden="true">Collections</span></a><a class="dock-item" data-nav-index="3" aria-label="Unisex" title="Unisex" href="/unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z"/></svg><span class="dock-label" aria-hidden="true">Unisex</span></a></nav></div><div class="nav-actions"><button id="search" aria-label="Search fragrances"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><button id="account" aria-label="Your account"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button><button id="bag" aria-label="Open shopping bag"><span class="bag-svg"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg><span id="bag-count" aria-live="polite">0</span></span></button><button id="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="utility-menu"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div><div id="collection-popover" class="nav-popover" aria-label="Collections" hidden><a href="/collections" data-filter="All"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2 lucide-grid-2-x-2" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>All fragrances</a><a href="/unisex" data-filter="Unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>Unisex launch</a></div><div id="utility-menu" class="nav-popover" aria-label="Navigation menu" hidden><button id="motion" aria-label="Pause background video" aria-pressed="false" hidden>Pause background video</button><a href="/"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a><a href="/collections" data-filter="All"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2 lucide-grid-2-x-2" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>Collection</a><a href="/unisex" data-filter="Unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>Unisex</a><a href="/about"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>About</a><button type="button" data-open-query><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Raise a query</button></div></header><main id="main-content" tabindex="-1"></main><footer><a href="/" class="wordmark" aria-label="ULKA home"><svg class="ulka-wordmark-svg" viewBox="0 0 184 44" fill="currentColor" aria-hidden="true"><path d="M2 2H7.6V27C7.6 36.2 12.6 40.2 19.2 40.2C26.4 40.2 33.4 36.2 33.4 27V2H35.3V27C35.3 37.8 27.6 42.2 19 42.2C9.2 42.2 2 37.4 2 27V2Z"/><path d="M49 2H54.6V40.2H81V42H49V2Z"/><path d="M91 2H96.6V21.5L122.2 2H124.8L105.6 17.6L129 42H122.8L101.6 19.8L96.6 24V42H91V2Z"/><path d="M157.5 2H163.2L181 42H174.8L158.8 5.5L140.6 42H138.5L157.5 2ZM147.2 26H168.7V27.6H147.2V26Z"/></svg><span class="sr-only">ULKA</span><small>BEYOND FASHION</small></a><p>Three Unisex Extrait de Parfum Signatures · 50 ml<br>Dispatched via Ekart &amp; Shiprocket</p><div class="footer-links"><a href="/collections">Collection</a><a href="/about">About</a><button type="button" data-open-query class="footer-query-link">Customer Query</button></div></footer><button id="query-tab" class="ulka-query-tab" type="button" data-open-query aria-label="Open customer query form">Query</button><dialog id="product-dialog" aria-labelledby="product-dialog-title"><button class="close product-dialog-close" data-close aria-label="Close product preview">&times;</button><div id="product-detail-content"></div></dialog><dialog id="bag-dialog" class="commerce-dialog" aria-labelledby="bag-title"><div class="dialog-top"><h2 id="bag-title">Your bag</h2><button class="close" data-close aria-label="Close shopping bag">&times;</button></div><div id="bag-items"></div><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div><p class="commerce-hint">Ekart &amp; Shiprocket delivery · Tracking ID is linked post-dispatch.</p><div class="bag-actions"><button class="commerce-primary" id="checkout-start" disabled>Proceed to checkout</button><button class="commerce-link" data-close>Continue exploring</button></div></dialog>
+</script><link rel="stylesheet" href="/src/editorial.css"></head><body><aside class="announcement-bar" tabindex="0" aria-label="ULKA launch announcement. Hover or focus to pause."><div class="announcement-track"><div class="announcement-group"><span>50 ml Extrait de Parfum · Three unisex signatures · ₹1,499 launch price</span><span aria-hidden="true">50 ml Extrait de Parfum · Three unisex signatures · ₹1,499 launch price</span></div><div class="announcement-group" aria-hidden="true"><span>50 ml Extrait de Parfum · Three unisex signatures · ₹1,499 launch price</span><span>50 ml Extrait de Parfum · Three unisex signatures · ₹1,499 launch price</span></div></div></aside><header class="hero-nav"><a class="nav-logo" href="/" aria-label="ULKA home"><span class="editorial-wordmark">ULKA</span></a><div id="symbol-navigation"><nav id="primary-nav" class="symbol-nav" aria-label="Fragrance navigation"><a class="dock-item" data-nav-index="0" aria-label="Home" title="Home" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="dock-label" aria-hidden="true">Home</span></a><a class="dock-item" data-nav-index="1" aria-label="About" title="About" href="/about"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span class="dock-label" aria-hidden="true">About</span></a><a class="dock-item" data-nav-index="2" aria-label="Collections" title="Collections" href="/collections"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span class="dock-label" aria-hidden="true">Collections</span></a><a class="dock-item" data-nav-index="3" aria-label="Unisex" title="Unisex" href="/unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z"/></svg><span class="dock-label" aria-hidden="true">Unisex</span></a></nav></div><div class="nav-actions"><button id="search" aria-label="Search fragrances"><span>Search</span><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><button id="wishlist" aria-label="View wishlist">Wishlist</button><button id="account" aria-label="Your account"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button><button id="bag" aria-label="Open shopping bag"><span>Cart</span><span class="bag-svg"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg><span id="bag-count" aria-live="polite">0</span></span></button><button id="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="utility-menu"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div><div id="collection-popover" class="nav-popover" aria-label="Collections" hidden><a href="/collections" data-filter="All"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2 lucide-grid-2-x-2" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>All fragrances</a><a href="/unisex" data-filter="Unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>Unisex launch</a></div><div id="utility-menu" class="nav-popover" aria-label="Navigation menu" hidden><button id="motion" aria-label="Pause background video" aria-pressed="false" hidden>Pause background video</button><a href="/"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a><a href="/collections" data-filter="All"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2 lucide-grid-2-x-2" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>Collection</a><a href="/unisex" data-filter="Unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>Unisex</a><a href="/about"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>About</a><button type="button" data-open-query><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Raise a query</button></div></header><main id="main-content" tabindex="-1"></main><footer><a href="/" class="wordmark" aria-label="ULKA home"><svg class="ulka-wordmark-svg" viewBox="0 0 184 44" fill="currentColor" aria-hidden="true"><path d="M2 2H7.6V27C7.6 36.2 12.6 40.2 19.2 40.2C26.4 40.2 33.4 36.2 33.4 27V2H35.3V27C35.3 37.8 27.6 42.2 19 42.2C9.2 42.2 2 37.4 2 27V2Z"/><path d="M49 2H54.6V40.2H81V42H49V2Z"/><path d="M91 2H96.6V21.5L122.2 2H124.8L105.6 17.6L129 42H122.8L101.6 19.8L96.6 24V42H91V2Z"/><path d="M157.5 2H163.2L181 42H174.8L158.8 5.5L140.6 42H138.5L157.5 2ZM147.2 26H168.7V27.6H147.2V26Z"/></svg><span class="sr-only">ULKA</span><small>BEYOND FASHION</small></a><p>Three Unisex Extrait de Parfum Signatures · 50 ml<br>Dispatched via Ekart &amp; Shiprocket</p><div class="footer-links"><a href="/collections">Collection</a><a href="/about">About</a><button type="button" data-open-query class="footer-query-link">Customer Query</button></div></footer><button id="query-tab" class="ulka-query-tab" type="button" data-open-query aria-label="Open customer query form">Query</button><dialog id="product-dialog" aria-labelledby="product-dialog-title"><button class="close product-dialog-close" data-close aria-label="Close product preview">&times;</button><div id="product-detail-content"></div></dialog><dialog id="bag-dialog" class="commerce-dialog" aria-labelledby="bag-title"><div class="dialog-top"><h2 id="bag-title">Your bag</h2><button class="close" data-close aria-label="Close shopping bag">&times;</button></div><div id="bag-items"></div><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div><p class="commerce-hint">Ekart &amp; Shiprocket delivery · Tracking ID is linked post-dispatch.</p><div class="bag-actions"><button class="commerce-primary" id="checkout-start" disabled>Proceed to checkout</button><button class="commerce-link" data-close>Continue exploring</button></div></dialog>
 <dialog id="account-dialog" class="commerce-dialog" aria-labelledby="account-title"><div class="dialog-top"><h2 id="account-title">Your ULKA account</h2><button class="close" data-close aria-label="Close account">&times;</button></div><div id="account-content"></div></dialog><dialog id="checkout-dialog" class="commerce-dialog" aria-labelledby="checkout-title"><div class="dialog-top"><h2 id="checkout-title">Checkout</h2><button class="close" data-close aria-label="Close checkout">&times;</button></div><div id="checkout-content"></div></dialog><dialog id="query-dialog" class="commerce-dialog" aria-labelledby="query-title"><div class="dialog-top"><h2 id="query-title">Raise a query</h2><button class="close" data-close aria-label="Close query form">&times;</button></div><div id="query-content"></div></dialog><dialog id="search-dialog"><div class="dialog-top"><h2>Find your fragrance</h2><button class="close" data-close aria-label="Close search">&times;</button></div><label for="fragrance-search">Search by perfume name or description</label><input type="search" id="fragrance-search" placeholder="Try Nude Vanilla, Oeno Water or Candy Boo" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
-<template id="page-home"><section class="hero orbit-hero-shell" aria-label="ULKA unisex launch hero"><div id="orbit-hero-root"><div class="hero-content campaign-copy"><h1 id="campaign-title">Three unisex scents.<br>One standard.</h1><p class="copy">Nude Vanilla, Oeno Water and Candy Boo — 50 ml Extrait de Parfum.</p><a href="/collections" class="orbit-hero-cta">Explore collection</a></div></div></section>
+<template id="page-home"><section class="hero interior-hero" aria-label="ULKA silver turtle medallion"><div id="orbit-hero-root"></div></section>
 <section class="collection featured-collection" id="collection" aria-labelledby="collection-title"><div class="collection-top"><div><h2 id="collection-title">The Unisex Collection</h2><p>Three launch editions · ₹1,499 <s class="price-original">₹1,899</s></p></div><a class="campaign-cta" href="/collections">Explore collection</a></div><div class="products" id="products"></div></section>
 <section class="colour-story" aria-labelledby="colour-story-title"><div class="story-heading"><div><h2 id="colour-story-title">Beyond Fashion.</h2><p>Each bottle pairs its 50 ml flacon with a textured monogrammed box.</p></div><a class="campaign-cta" href="/collections">View all 3 signatures</a></div><div id="colour-wash-root"><p class="showcase-fallback">Explore Nude Vanilla, Oeno Water and Candy Boo in <a href="/collections">the collection</a>.</p></div></section>
+<div id="faq-root"></div>
 </template><template id="page-about"><section class="about-introduction"><p class="about-kicker">ULKA · Beyond Fashion</p><h1>Unisex Extrait de Parfum.</h1><p>Three inaugural scents crafted in 50 ml cut glass — designed to wear effortlessly across every moment.</p></section>
-<section class="about-story" id="story" aria-labelledby="about-story-title"><img src="/products/nude-vanilla-bottle.jpg" alt="ULKA Nude Vanilla 50 ml Extrait de Parfum bottle" width="1024" height="1280" decoding="async"><div><h2 id="about-story-title">THE STORY OF ULKA</h2><p class="story-lead">Born from the extraordinary. Beyond this world.</p><p>Legend tells of a meteor that fell from the depths of space, carrying a fragrance unlike anything ever known on Earth.</p><p>From that celestial mystery, ULKA was born.</p><p>Each fragrance is an expression of rarity, crafted to be extraordinary. Every creation is precious. Every edition is limited. Every drop tells a story beyond the ordinary.</p><p>Not made to follow the world. Made to leave a presence the world remembers.</p><p class="story-promise">Every Drop Is Precious. Every Presence, Unforgettable.</p><p class="story-signoff">ULKA<br>BEYOND FASHION.</p><a href="/collections" class="campaign-cta">Explore collection</a></div></section>
-<section class="about-signatures" aria-labelledby="about-signatures-title"><div class="collection-top"><div><h2 id="about-signatures-title">Three unisex signatures.</h2><p>Click any bottle to inspect its packaging, reviews and pricing.</p></div></div><div class="about-fragrances"><article><button data-product-open="1" aria-label="View Nude Vanilla"><img src="/products/nude-vanilla-bottle.jpg" alt="ULKA Nude Vanilla 50 ml bottle" width="1024" height="1280" loading="lazy"></button><h3>Nude Vanilla</h3><p>A warm, sophisticated fragrance blending creamy vanilla with subtle florals and a hint of musk.</p></article><article><button data-product-open="2" aria-label="View Oeno Water"><img src="/products/oeno-water-bottle.jpg" alt="ULKA Oeno Water 50 ml bottle" width="1024" height="1280" loading="lazy"></button><h3>Oeno Water</h3><p>A clean, cool and composed fragrance — fresh, airy and effortless for every day.</p></article><article><button data-product-open="3" aria-label="View Candy Boo"><img src="/products/candy-boo-bottle.jpg" alt="ULKA Candy Boo 50 ml bottle" width="1024" height="1280" loading="lazy"></button><h3>Candy Boo</h3><p>A sweet, playful and bold fragrance with a confident personality.</p></article></div></section>
+<section class="about-story" id="story" aria-labelledby="about-story-title"><img src="/products/nude-vanilla-cutout.png" alt="ULKA Nude Vanilla 50 ml Extrait de Parfum bottle" width="1024" height="1280" decoding="async"><div><h2 id="about-story-title">THE STORY OF ULKA</h2><p class="story-lead">Born from the extraordinary. Beyond this world.</p><p>Legend tells of a meteor that fell from the depths of space, carrying a fragrance unlike anything ever known on Earth.</p><p>From that celestial mystery, ULKA was born.</p><p>Each fragrance is an expression of rarity, crafted to be extraordinary. Every creation is precious. Every edition is limited. Every drop tells a story beyond the ordinary.</p><p>Not made to follow the world. Made to leave a presence the world remembers.</p><p class="story-promise">Every Drop Is Precious. Every Presence, Unforgettable.</p><p class="story-signoff">ULKA<br>BEYOND FASHION.</p><a href="/collections" class="campaign-cta">Explore collection</a></div></section>
+<section class="about-signatures" aria-labelledby="about-signatures-title"><div class="collection-top"><div><h2 id="about-signatures-title">Three unisex signatures.</h2><p>Click any bottle to inspect its packaging, reviews and pricing.</p></div></div><div class="about-fragrances"><article><button data-product-open="1" aria-label="View Nude Vanilla"><img src="/products/nude-vanilla-cutout.png" alt="ULKA Nude Vanilla 50 ml bottle" width="1024" height="1280" loading="lazy"></button><h3>Nude Vanilla</h3><p>A warm, sophisticated fragrance blending creamy vanilla with subtle florals and a hint of musk.</p></article><article><button data-product-open="2" aria-label="View Oeno Water"><img src="/products/oeno-water-cutout.png" alt="ULKA Oeno Water 50 ml bottle" width="1024" height="1280" loading="lazy"></button><h3>Oeno Water</h3><p>A clean, cool and composed fragrance — fresh, airy and effortless for every day.</p></article><article><button data-product-open="3" aria-label="View Candy Boo"><img src="/products/candy-boo-cutout.png" alt="ULKA Candy Boo 50 ml bottle" width="1024" height="1280" loading="lazy"></button><h3>Candy Boo</h3><p>A sweet, playful and bold fragrance with a confident personality.</p></article></div></section>
 <section class="about-preview" aria-labelledby="about-preview-title"><h2 id="about-preview-title">About this preview</h2><p>This storefront preview showcases the 3 launch Unisex 50 ml Extrait de Parfum editions, discounted launch pricing (₹1,499 instead of ₹1,899), customer reviews, persistent query logging, Ekart/Shiprocket tracking readiness, and WhatsApp order dispatch preview while database and Razorpay integrations are finalized.</p><a class="campaign-cta" href="/collections">Shop the collection</a></section>
 </template><template id="page-collections"><section class="collection catalogue-grid" id="collection"><div class="catalogue-intro"><a class="catalogue-home" href="/">Home</a><h1 id="collection-title">Unisex Extrait de Parfum</h1><div class="catalogue-meta"><p>Three launch signatures in 50 ml crystal glass. Crafted for all.</p><p id="collection-count" aria-live="polite"></p></div></div><div class="filters catalogue-filters" aria-label="Filter unisex fragrances"><button data-filter="All" aria-pressed="true">All</button></div><div class="products" id="products"></div></section>
 
 </template><template id="page-unisex"><section class="collection catalogue-grid" id="collection"><div class="catalogue-intro"><a class="catalogue-home" href="/">Home</a><h1 id="collection-title">Unisex Extrait de Parfum</h1><div class="catalogue-meta"><p>Three launch signatures in 50 ml crystal glass. Crafted for all.</p><p id="collection-count" aria-live="polite"></p></div></div><div class="filters catalogue-filters" aria-label="Filter unisex fragrances"><button data-filter="All" aria-pressed="true">All</button></div><div class="products" id="products"></div></section>
 
+</template><template id="page-wishlist"><section class="personal-hero" aria-labelledby="wishlist-title"><p class="personal-eyebrow">ULKA · Wishlist</p><h1 id="wishlist-title">Your private collection.</h1><p>The fragrances you want to come back to.</p></section>
+<section class="collection personal-collection" aria-label="Saved fragrances"><div class="personal-toolbar"><p id="wishlist-count" aria-live="polite">0 saved fragrances</p><a href="/collections">Continue exploring <span aria-hidden="true">↗</span></a></div><div class="products" id="wishlist-products"></div></section>
+</template><template id="page-cart"><section class="personal-hero" aria-labelledby="cart-title"><p class="personal-eyebrow">ULKA · Your bag</p><h1 id="cart-title">A signature, selected.</h1><p>Your next everyday ritual starts here.</p></section>
+<section class="collection personal-collection" aria-label="Shopping bag"><div class="personal-toolbar"><p id="cart-count" aria-live="polite">0 bottles in your bag</p><a href="/wishlist">View wishlist <span aria-hidden="true">↗</span></a></div><div id="cart-content" aria-live="polite"></div></section>
 </template><template id="page-product"><section class="product-page-wrap" id="product-page-root" aria-live="polite"></section>
 </template><script data-ulka-storefront>
 const perfumes=[
@@ -39,7 +40,7 @@ const perfumes=[
   notes:'Creamy vanilla, subtle florals, warm musk',
   description:'A warm, sophisticated fragrance that blends creamy vanilla with subtle florals and a hint of musk, creating a long-lasting, signature scent.',
   detailedDescription:'A warm, sophisticated fragrance that blends creamy vanilla with subtle florals and a hint of musk, creating a long-lasting, signature scent. Presented in 50 ml cut crystal glass paired with the textured ULKA embossed box.',
-  image:'/products/nude-vanilla-bottle.jpg',
+  image:'/products/nude-vanilla-cutout.png',
   boxImage:'/products/nude-vanilla-box.jpg',
   imageAlt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',
   boxImageAlt:'ULKA Nude Vanilla 50 ml presentation box',
@@ -61,7 +62,7 @@ const perfumes=[
   notes:'Cool aquatic accord, airy cedar, clean musk',
   description:'A clean, cool and composed fragrance — fresh, airy and effortless, made for every day and every room you walk into.',
   detailedDescription:'A clean, cool and composed fragrance — fresh, airy and effortless, made for every day and every room you walk into. Presented in 50 ml cut crystal glass paired with the sky-blue ULKA embossed box.',
-  image:'/products/oeno-water-bottle.jpg',
+  image:'/products/oeno-water-cutout.png',
   boxImage:'/products/oeno-water-box.jpg',
   imageAlt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',
   boxImageAlt:'ULKA Oeno Water 50 ml presentation box',
@@ -83,7 +84,7 @@ const perfumes=[
   notes:'Playful berry accord, velvet petals, sweet amber',
   description:'A sweet, playful and bold fragrance with a confident personality — made to be noticed and remembered.',
   detailedDescription:'A sweet, playful and bold fragrance with a confident personality — made to be noticed and remembered. Presented in 50 ml cut crystal glass paired with the mauve-plum ULKA embossed box.',
-  image:'/products/candy-boo-bottle.jpg',
+  image:'/products/candy-boo-cutout.png',
   boxImage:'/products/candy-boo-box.jpg',
   imageAlt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',
   boxImageAlt:'ULKA Candy Boo 50 ml presentation box',
@@ -104,9 +105,9 @@ window.ulkaHeroSlides=perfumes.map(p=>({
  tags:['Unisex','50 ml','Extrait']
 }));
 window.ulkaShowcaseSlides=[
- {productId:1,src:'/products/nude-vanilla-bottle.jpg',alt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',word:'Vanilla',title:'Nude Vanilla',caption:'50 ml Extrait de Parfum · Warm & creamy',colour:'radial-gradient(ellipse at 28% 14%,#fff5de 0%,transparent 48%),linear-gradient(125deg,#7b5835 0%,#d7b98c 30%,#f5e5c8 48%,#b78b53 68%,#725033 100%)',ink:'#241b20'},
- {productId:2,src:'/products/oeno-water-bottle.jpg',alt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',word:'Water',title:'Oeno Water',caption:'50 ml Extrait de Parfum · Clean & cool',colour:'radial-gradient(ellipse at 28% 14%,#effdff 0%,transparent 48%),linear-gradient(125deg,#426f82 0%,#a8d4e3 30%,#e2f5fc 48%,#76aabd 68%,#345f75 100%)',ink:'#241b20'},
- {productId:3,src:'/products/candy-boo-bottle.jpg',alt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',word:'Candy',title:'Candy Boo',caption:'50 ml Extrait de Parfum · Sweet & bold',colour:'radial-gradient(ellipse at 28% 14%,#fff0f7 0%,transparent 48%),linear-gradient(125deg,#87566f 0%,#dca7c2 30%,#fce1ed 48%,#bb7b9d 68%,#76435f 100%)',ink:'#241b20'}
+ {productId:1,src:'/products/nude-vanilla-cutout.png',alt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',word:'Vanilla',title:'Nude Vanilla',caption:'50 ml Extrait de Parfum · Warm & creamy',colour:'radial-gradient(ellipse at 28% 14%,#fff5de 0%,transparent 48%),linear-gradient(125deg,#7b5835 0%,#d7b98c 30%,#f5e5c8 48%,#b78b53 68%,#725033 100%)',ink:'#241b20'},
+ {productId:2,src:'/products/oeno-water-cutout.png',alt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',word:'Water',title:'Oeno Water',caption:'50 ml Extrait de Parfum · Clean & cool',colour:'radial-gradient(ellipse at 28% 14%,#effdff 0%,transparent 48%),linear-gradient(125deg,#426f82 0%,#a8d4e3 30%,#e2f5fc 48%,#76aabd 68%,#345f75 100%)',ink:'#241b20'},
+ {productId:3,src:'/products/candy-boo-cutout.png',alt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',word:'Candy',title:'Candy Boo',caption:'50 ml Extrait de Parfum · Sweet & bold',colour:'radial-gradient(ellipse at 28% 14%,#fff0f7 0%,transparent 48%),linear-gradient(125deg,#87566f 0%,#dca7c2 30%,#fce1ed 48%,#bb7b9d 68%,#76435f 100%)',ink:'#241b20'}
 ];
 
 const REVIEWS_KEY='ulka.demo.reviews.v1';
@@ -115,6 +116,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const asset=path=>window.ulkaAssets?.[path]||path;
 let cart=[],current='All',toastTimer;
 const liked=new Set();
+try{const saved=JSON.parse(localStorage.getItem('ulka.wishlist.v1')||'[]');if(Array.isArray(saved))saved.forEach(id=>{if(perfumes.some(p=>p.id===id))liked.add(id)});}catch{}
 const selectedSizes=new Map();
 const $=s=>document.querySelector(s);
 
@@ -135,7 +137,7 @@ function productCard(p,index=0){
   <div class="product-photo">
    <span class="product-badge">Save ₹${(p.originalPrice||1899)-p.price}</span>
    <button class="product-preview" data-product-open="${p.id}" aria-label="View ${esc(p.name)}"><img src="${photo}" alt="${esc(p.imageAlt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async"></button>
-   <button class="heart" data-like="${p.id}" aria-label="Save ${esc(p.name)}" aria-pressed="${liked.has(p.id)}">${liked.has(p.id)?'♥':'♡'}</button>
+   <button class="heart" data-like="${p.id}" aria-label="${liked.has(p.id)?'Remove '+esc(p.name)+' from wishlist':'Save '+esc(p.name)}" aria-pressed="${liked.has(p.id)}">${liked.has(p.id)?'♥':'♡'}</button>
   </div>
   <div class="product-info">
    <h3><button class="product-name" data-product-open="${p.id}">${esc(p.name)}</button></h3>
@@ -322,15 +324,17 @@ function updateAddButtons(){
   const p=perfumes.find(item=>item.id===Number(button.dataset.add));if(!p)return;
   const size='50';
   const added=cart.some(item=>item.id===p.id&&item.size===size);
-  button.textContent=added?'Added to bag':'Add to bag';button.dataset.added=String(added);
-  button.setAttribute('aria-label',added?p.name+' added to bag. Add another':'Add '+p.name+' to bag');
+  button.textContent=added?'Remove from bag':'Add to bag';button.dataset.added=String(added);
+  button.setAttribute('aria-pressed',String(added));
+  button.setAttribute('aria-label',added?'Remove '+p.name+' from bag':'Add '+p.name+' to bag');
  });
 }
 function updateBag(){
  updateAddButtons();
+ renderCartPage();
  const count=cart.reduce((s,p)=>s+p.qty,0);
  $('#bag-count').textContent=count;
- $('#bag').setAttribute('aria-label',`Open shopping bag, ${count} items`);
+ $('#bag').setAttribute('aria-label',`Open shopping bag, ${count} ${count===1?'item':'items'}`);
  $('#bag-items').innerHTML=cart.length?cart.map((i,n)=>`<div class="bag-row"><div><strong>${esc(i.name)}</strong><small>${i.size} ml · ${money(i.price)} <s class="price-original">${money(i.originalPrice||1899)}</s></small></div><div class="qty"><button data-qty="${n}" data-delta="-1" aria-label="Remove one ${esc(i.name)}">−</button><span>${i.qty}</span><button data-qty="${n}" data-delta="1" aria-label="Add one ${esc(i.name)}">+</button></div></div>`).join(''):'<p class="dialog-note">Your bag is waiting for your first fragrance.</p>';
  $('#subtotal').textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
  document.dispatchEvent?.(new CustomEvent('ulka:bag'));
@@ -340,22 +344,31 @@ document.addEventListener('click',e=>{
  if(a){
   const p=perfumes.find(p=>p.id===+a.dataset.add);if(!p)return;
   const size='50',existing=cart.find(i=>i.id===p.id&&i.size===size);
+  if(existing){cart=cart.filter(item=>item!==existing);updateBag();toast(p.name+' removed from your bag');return;}
   selectedSizes.set(p.id,size);
   const quantityInput=a.closest?.('[data-product-id]')?.querySelector('#detail-quantity');
   if(quantityInput&&!quantityInput.reportValidity())return;
   const quantity=quantityInput?Number(quantityInput.value):1;
-  if(existing&&existing.qty+quantity>99){toast('You can add up to 99 of this edition.');return}
-  if(existing)existing.qty+=quantity;
-  else cart.push({...p,size,qty:quantity,price:productPrice(p)});
+  if(!Number.isInteger(quantity)||quantity<1||quantity>99){toast('Choose a quantity from 1 to 99.');quantityInput?.focus();return;}
+  cart.push({...p,size,qty:quantity,price:productPrice(p)});
   updateBag();toast(p.name+' added to your bag');
  }
  const l=e.target.closest('[data-like]');
- if(l){const id=+l.dataset.like;liked.has(id)?liked.delete(id):liked.add(id);l.textContent=liked.has(id)?'♥':'♡';l.setAttribute('aria-pressed',liked.has(id))}
+ if(l){
+  const id=+l.dataset.like;if(!perfumes.some(p=>p.id===id))return;
+  liked.has(id)?liked.delete(id):liked.add(id);
+  try{localStorage.setItem('ulka.wishlist.v1',JSON.stringify([...liked]));}catch{}
+  document.querySelectorAll('[data-like]').forEach(button=>{const product=perfumes.find(p=>p.id===Number(button.dataset.like));if(!product)return;const saved=liked.has(product.id);button.textContent=saved?'♥':'♡';button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',saved?'Remove '+product.name+' from wishlist':'Save '+product.name);});
+  renderWishlist();
+ }
  const q=e.target.closest('[data-qty]');
- if(q){cart[+q.dataset.qty].qty=Math.min(99,cart[+q.dataset.qty].qty+Number(q.dataset.delta));cart=cart.filter(i=>i.qty>0);updateBag()}
+ if(q){const item=cart[+q.dataset.qty];if(!item)return;item.qty=Math.min(99,item.qty+Number(q.dataset.delta));cart=cart.filter(i=>i.qty>0);updateBag();document.getElementById('cart-content')?.querySelector(`[data-qty="${q.dataset.qty}"][data-delta="${q.dataset.delta}"]`)?.focus()}
+ const remove=e.target.closest('[data-remove-bag]');
+ if(remove){cart=cart.filter(item=>item.id!==Number(remove.dataset.removeBag));updateBag();toast('Fragrance removed from your bag');}
+ if(e.target.closest('[data-cart-checkout]'))document.getElementById('checkout-start')?.click();
  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
 });
-$('#bag').onclick=()=>{updateBag();$('#bag-dialog').showModal()};
+$('#bag').onclick=()=>window.ulkaRouter?.navigate('/cart');
 $('#account').onclick=()=>$('#account-dialog').showModal();
 $('#menu').onclick=()=>{const open=$('nav')?.classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(Boolean(open)))};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
@@ -380,6 +393,25 @@ document.addEventListener('click',event=>{
  const input=document.getElementById('detail-quantity');if(!input)return;
  input.value=String(Math.max(1,Math.min(99,(Number(input.value)||1)+Number(button.dataset.productQty))));
 });
+
+function renderWishlist(){
+ const host=document.getElementById('wishlist-products');if(!host)return;
+ const saved=perfumes.filter(p=>liked.has(p.id));
+ document.getElementById('wishlist-count').textContent=`${saved.length} saved ${saved.length===1?'fragrance':'fragrances'}`;
+ host.innerHTML=saved.length?saved.map(productCard).join(''):'<div class="personal-empty"><p>Your next signature is waiting.</p><span>Tap a heart on any fragrance to save it here.</span><a href="/collections">Explore the collection <span aria-hidden="true">↗</span></a></div>';
+ updateAddButtons();
+}
+window.ulkaRenderWishlist=renderWishlist;
+document.getElementById('wishlist')?.addEventListener('click',()=>window.ulkaRouter?.navigate('/wishlist'));
+
+function renderCartPage(){
+ const host=document.getElementById('cart-content');if(!host)return;
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+ const count=cart.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById('cart-count').textContent=`${count} ${count===1?'bottle':'bottles'} in your bag`;
+ host.innerHTML=cart.length?`<div class="cart-lines">${cart.map((item,index)=>`<article class="cart-line"><a href="/product/${esc(item.slug)}" class="cart-bottle"><img src="${esc(asset(item.image))}" alt="${esc(item.name)} bottle"></a><div class="cart-item-copy"><a href="/product/${esc(item.slug)}"><h2>${esc(item.name)}</h2></a><p>Unisex · ${esc(item.size)} ml · Extrait de Parfum</p><span>${money(item.price)}</span><div class="cart-quantity"><button data-qty="${index}" data-delta="-1" aria-label="Decrease ${esc(item.name)} quantity">−</button><output aria-label="${esc(item.name)} quantity">${item.qty}</output><button data-qty="${index}" data-delta="1" aria-label="Increase ${esc(item.name)} quantity" ${item.qty>=99?'disabled':''}>+</button></div><button class="cart-remove" data-remove-bag="${item.id}" aria-label="Remove ${esc(item.name)} from cart">Remove</button></div><strong class="cart-line-total">${money(item.price*item.qty)}</strong></article>`).join('')}</div><aside class="cart-summary"><p class="personal-eyebrow">Your selection</p><h2>Order summary</h2><dl><dt>Subtotal</dt><dd>${money(total)}</dd></dl><p>Delivery details are confirmed at checkout.</p><button data-cart-checkout class="commerce-primary">Continue to checkout <span aria-hidden="true">↗</span></button><a href="/collections">Continue exploring</a></aside>`:'<div class="personal-empty"><p>Make room for your signature.</p><span>Your bag is waiting for its first fragrance.</span><a href="/collections">Explore the collection <span aria-hidden="true">↗</span></a></div>';
+}
+window.ulkaRenderCartPage=renderCartPage;
 
 </script><script data-ulka-demo-commerce>
 // Client-side commerce, auth, Buy Now, WhatsApp dispatch preview, and Query logging.
@@ -834,7 +866,7 @@ document.addEventListener('click',event=>{
 })();
 
 </script><script data-ulka-router>
-window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title":"ULKA — Beyond Fashion"},{"path":"/about","page":"about","label":"About","icon":"about","title":"About — ULKA"},{"path":"/collections","page":"collections","label":"Collections","icon":"collections","title":"Collections — ULKA"},{"path":"/unisex","page":"unisex","label":"Unisex","icon":"unisex","title":"Unisex Perfumes — ULKA","category":"Unisex"}];
+window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title":"ULKA — Beyond Fashion"},{"path":"/about","page":"about","label":"About","icon":"about","title":"About — ULKA"},{"path":"/collections","page":"collections","label":"Collections","icon":"collections","title":"Collections — ULKA"},{"path":"/unisex","page":"unisex","label":"Unisex","icon":"unisex","title":"Unisex Perfumes — ULKA","category":"Unisex"},{"path":"/wishlist","page":"wishlist","label":"Wishlist","icon":"collections","title":"Wishlist — ULKA","navigation":false},{"path":"/cart","page":"cart","label":"Cart","icon":"collections","title":"Your bag — ULKA","navigation":false}];
 // History routing mounts one page fragment; shared store/dialogs/query tab stay alive.
 (() => {
   window.ulkaRouter?.dispose();
@@ -884,9 +916,14 @@ window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title
     main.dataset.page=currentRoute.page;main.setAttribute('aria-label',currentRoute.label);
     document.body.dataset.screen=currentRoute.page==='home'?'home':currentRoute.page==='about'?'about':'shop';
     document.body.dataset.route=currentRoute.path;
+    document.body.classList.toggle('personal-route',['wishlist','cart'].includes(currentRoute.page));
     window.ulkaPageConfig={category:currentRoute.category,fixedCategory:currentRoute.page==='unisex',featured:currentRoute.page==='home'};
     if(currentRoute.page==='product'){
       window.ulkaRenderProductPage?.(currentRoute.productSlug);
+    }else if(currentRoute.page==='wishlist'){
+      window.ulkaRenderWishlist?.();
+    }else if(currentRoute.page==='cart'){
+      window.ulkaRenderCartPage?.();
     }else{
       render(currentRoute.page==='home'?'All':currentRoute.filter);
     }
@@ -950,74 +987,6 @@ window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title
   window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
   if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   commit(readURL());
-})();
-
-</script><script data-ulka-brand-intro>
-// A fixed, decorative layer over the unchanged document: no pin, spacer or scroll lock.
-(() => {
-  window.ulkaDisposeIntro?.();
-  if(!window.ulkaIntroEligible)return;
-  const template=document.getElementById('ulka-intro-template');
-  if(!template)return;
-  const overlay=template.content.firstElementChild.cloneNode(true);
-  const video=overlay.querySelector('video');
-  if(window.ulkaAssets?.['/videos/ulka-intro.mp4'])video.src=window.ulkaAssets['/videos/ulka-intro.mp4'];
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  if(motion.matches||window.scrollY>8)return;
-  let disposed=false,exiting=false,progress=0,frame=0,scrollFrame=0,ready=false;
-  const timers=new Set(),removeListeners=[];
-  const later=(fn,delay)=>{const id=setTimeout(()=>{timers.delete(id);fn()},delay);timers.add(id);return id};
-  const listen=(target,name,handler,options)=>{target.addEventListener(name,handler,options);removeListeners.push(()=>target.removeEventListener(name,handler,options))};
-  const announce=()=>window.dispatchEvent(new CustomEvent('ulka:intro-state'));
-  function dispose(){
-    if(disposed)return;disposed=true;
-    cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame);timers.forEach(clearTimeout);timers.clear();removeListeners.forEach(remove=>remove());
-    video.pause();video.removeAttribute('src');video.load();overlay.remove();
-    delete document.documentElement.dataset.ulkaIntroActive;
-    if(window.ulkaDisposeIntro===dispose)window.ulkaDisposeIntro=undefined;
-    announce();
-  }
-  function paint(value){
-    progress=Math.max(0,Math.min(1,value));overlay.style.opacity=String(1-progress);video.style.transform=`scale(${1+progress*.035})`;
-  }
-  function exit(immediate=false){
-    if(disposed)return;if(immediate){dispose();return}if(exiting)return;exiting=true;
-    cancelAnimationFrame(scrollFrame);
-    const from=progress,start=performance.now();
-    const tick=now=>{if(disposed)return;const t=Math.min(1,(now-start)/340);paint(from+(1-from)*(1-Math.pow(1-t,3)));if(t<1)frame=requestAnimationFrame(tick);else dispose()};
-    frame=requestAnimationFrame(tick);
-    // Fail open even if requestAnimationFrame is throttled.
-    later(dispose,430);
-  }
-  function scroll(){
-    if(exiting||disposed||scrollFrame)return;
-    scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;const distance=Math.max(180,Math.min(window.innerHeight*.45,360));paint(window.scrollY/distance);if(progress>=1)dispose()});
-  }
-  window.ulkaIntroSeen=true;
-  try{sessionStorage.setItem('ulka.brand-intro.seen.v1','1')}catch{}
-  window.ulkaIntroEligible=false;
-  window.ulkaDisposeIntro=dispose;
-  document.documentElement.dataset.ulkaIntroActive='true';
-  video.muted=true;video.defaultMuted=true;video.volume=0;
-  document.body.append(overlay);
-  announce();
-  listen(window,'scroll',scroll,{passive:true});
-  listen(window,'resize',scroll,{passive:true});
-  listen(video,'playing',()=>{ready=true});
-  listen(video,'ended',()=>exit());
-  listen(video,'error',()=>exit(true));
-  listen(window,'ulka:screen',()=>exit(true));
-  listen(window,'popstate',()=>exit(true));
-  listen(window,'hashchange',()=>exit(true));
-  listen(window,'pagehide',dispose);
-  listen(window,'pageshow',event=>{if(event.persisted)dispose()});
-  listen(document,'visibilitychange',()=>{if(document.hidden)dispose()});
-  listen(motion,'change',event=>{if(event.matches)dispose()});
-  listen(document,'pointerdown',event=>{if(event.target.closest?.('a,button,input,select,textarea,[role="button"]'))exit(true)},{passive:true,capture:true});
-  listen(document,'keydown',event=>{if(event.key==='Tab'||event.key==='Escape')exit(true);else if(['ArrowDown','PageDown','End',' '].includes(event.key))exit()});
-  later(()=>{if(!ready)exit(true)},1200);
-  later(()=>exit(),4700);
-  try{const playing=video.play();playing?.catch?.(()=>exit(true))}catch{exit(true)}
 })();
 
 </script><script type="module" src="/src/main.tsx"></script></body></html>
