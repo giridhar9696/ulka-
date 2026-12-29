@@ -33,3 +33,5 @@ for(let refresh=0;refresh<2;refresh++){
 for(const args of [['/',true],['/collections',false],['/',false,'back_forward']]){const {dom,w}=page(...args);w.eval(intro);assert.equal(w.document.documentElement.dataset.entry,undefined);dom.window.close();}
 const {dom,w}=page();w.eval(intro);w.dispatchEvent(new w.Event('ulka:coin-ready'));w.dispatchEvent(new w.Event('ulka:route'));assert.equal(w.document.querySelector('.entry-wordmark'),null);assert.equal(w.document.documentElement.dataset.entry,undefined);dom.window.close();
 console.log('Passed: real GSAP left-to-right reveal, full-word hold, header glide, refresh replay, route cleanup and reduced motion.');
+
+const generated=fs.readFileSync('index.html','utf8');const header=generated.slice(generated.indexOf('<header'),generated.indexOf('</header>'));assert(header.includes('class="editorial-nav"'));assert(!header.includes('class="dock-item"'),'Initial markup must match mounted navigation');

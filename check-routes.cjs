@@ -51,7 +51,7 @@ function assertRoute(t,route){
  // Clicking a product navigates to dedicated product page with bottle/box photos, qty, reviews, remaining 2 products.
  click(t.d,'main [data-product-open="1"]');
  assert.equal(t.w.location.pathname,'/product/nude-vanilla');
- assert.equal(t.d.querySelectorAll('main .product-gallery-thumb').length,2);
+ assert.equal(t.d.querySelectorAll('main .product-gallery-thumb').length,0);
  assert.deepEqual(ids(t.d),[2,3],'Product page shows remaining 2 products');
  click(t.d,'#product-page-root [data-add="1"]');
  assert.equal(t.d.getElementById('bag-count').textContent,'1');
@@ -70,7 +70,7 @@ function assertRoute(t,route){
  click(t.d,'#search-results a');assert.equal(t.w.location.pathname,'/product/oeno-water');
 
  t.w.ulkaRouter.navigate('/unisex');t.w.ulkaRouter.navigate('/about');await changeHistory(t,'back');assertRoute(t,'/unisex');await changeHistory(t,'forward');assertRoute(t,'/about');
- assert.equal(t.d.querySelector('.nav-logo').textContent,'ULKA');
+ assert.equal(t.d.querySelector('.nav-logo img').alt,'ULKA');
  assert(!t.d.querySelector('.nav-logo').textContent.includes('.'));
  for(const destination of ['/unisex','/collections?collection=Warm','/about','/']){
   t.w.ulkaRouter.navigate(destination);assert.equal(t.w.location.pathname+t.w.location.search,destination);

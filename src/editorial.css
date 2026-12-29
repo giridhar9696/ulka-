@@ -101,3 +101,45 @@ body.personal-route main{padding-top:0!important}body.personal-route .hero-nav{p
 @media(max-width:1023px){.faq-coin-carrier{position:relative;top:auto;height:auto;margin:0 0 30px}.faq-coin-wrap{transform:none}.coin-mark{width:150px;height:150px}.faq-chapter{grid-template-columns:1fr;gap:24px;padding:35px 0;border-top:1px solid #d9d5cb}.faq-question{justify-self:start;text-align:left;max-width:none}.faq-question h3{font-size:28px}.faq-answer{margin:0;max-width:none;justify-self:start;font-size:21px}.faq-gap{display:none}.faq-chapter [data-line]{display:inline;will-change:auto}.faq-chapter [data-line]:after{content:' '}.faq-closing{margin-top:65px}}
 @media(max-width:700px){.personal-hero{min-height:410px;padding:175px 20px 45px}.personal-collection{padding:35px 20px 65px!important}.personal-toolbar{font-size:11px}.personal-collection .products{gap:28px 16px!important}.cart-line{grid-template-columns:85px 1fr auto;gap:13px}.cart-item-copy h2{font-size:25px}.cart-line-total{font-size:12px}#cart-content:has(.cart-lines){grid-template-columns:1fr;gap:30px}.cart-summary{padding:25px}.chapter-drift-section{padding:65px 24px 75px}.faq-head{align-items:start;font-size:9px}.faq-head span:last-child{text-align:right;max-width:130px}.chapter-drift-section>h2{margin-bottom:40px}.wash-discover{gap:15px;padding:12px 17px!important}}
 @media(prefers-reduced-motion:reduce){.wash-discover,.wash-discover:before,.wash-discover:after,.wash-button-copy>span,.wash-button-arrow{transition:none!important}.wash-discover:is(:hover,:focus-visible) .wash-button-copy>span,.wash-discover:is(:hover,:focus-visible) .wash-button-arrow{transform:none}}
+
+/* Fragrance campaign refinement. */
+.interior-hero{background:radial-gradient(ellipse at 50% 70%,#34303855,transparent 55%),linear-gradient(120deg,#080b0eee,#101015d9),url('/campaign/water-scene.png') center/cover!important}
+.interior-hero:after{display:block!important;content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 80%,#86808b22,transparent 50%);pointer-events:none}
+.personal-toolbar a,.personal-empty a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 24px!important;border:1px solid #292b2c;background:#292b2c;color:#eceeef;text-decoration:none!important;transition:background .25s,transform .25s}
+.personal-toolbar a:hover,.personal-empty a:hover{background:#484b4e}.personal-toolbar a:active,.personal-empty a:active{transform:scale(.97)}
+.faq-closing button{border-radius:28px;padding:14px 30px;box-shadow:inset 0 0 0 1px #ffffff19;transition:background .3s,transform .3s,box-shadow .3s}.faq-closing button:hover{box-shadow:0 6px 18px #15151520;transform:translateY(-2px)}.faq-closing button:active{transform:translateY(0) scale(.96)}
+.about-signatures{background:#f3efe6!important;color:#242424!important}.about-signatures .about-fragrances article{padding:22px;border:0;background:linear-gradient(160deg,#fcf1da88,transparent)}.about-signatures .about-fragrances article:nth-child(2){background:linear-gradient(160deg,#d8ebf488,transparent)}.about-signatures .about-fragrances article:nth-child(3){background:linear-gradient(160deg,#f9e1ea88,transparent)}.about-signatures button{background:transparent!important}.about-signatures p{color:#555!important}
+.wash-arrow{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+@media(prefers-reduced-motion:reduce){.faq-closing button,.personal-toolbar a,.personal-empty a{transition:none}}
+
+.editorial-wordmark{display:block}.editorial-wordmark img{display:block;width:132px;height:40px}.wordmark>img{display:block}@media(max-width:700px){.editorial-wordmark img{width:110px;height:34px}}
+
+.about-signatures .about-fragrances img,.about-signatures .about-fragrances button{background:transparent!important;border:0!important}
+.about-signatures .about-fragrances h3{color:#000!important}
+body:not([data-screen=home]):not(.personal-route) .hero-nav .editorial-wordmark img{filter:brightness(0)}
+#query-dialog{position:fixed!important;inset:0!important;margin:auto!important;width:min(600px,calc(100vw - 32px))!important;max-width:600px!important;height:fit-content!important;max-height:calc(100dvh - 40px)!important;padding:36px!important;background:#f7f5f0;color:#191917;border:0!important;border-radius:12px;box-shadow:0 24px 70px #0003;overflow:auto}
+#query-dialog::backdrop{background:#11131899;backdrop-filter:blur(4px)}
+#query-dialog .dialog-top{align-items:center;margin-bottom:12px;padding-bottom:0;border:0}
+#query-dialog h2{font:400 42px/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:0}
+#query-dialog .close{position:static!important;flex-shrink:0;width:44px;height:44px;padding:8px;color:#191917}
+.query-introduction{font-size:14px;line-height:1.7;color:#55534d;max-width:48ch;margin:0 0 28px}
+#query-form{display:grid;gap:20px}#query-form .commerce-form-grid{gap:16px;margin:0}#query-form .commerce-field{gap:8px;font-size:12px;font-weight:600;color:#34352f}
+#query-form input,#query-form select,#query-form textarea{background:#fffdf9;border:1px solid #c7c5bd;border-radius:4px;padding:12px;min-height:46px;color:#191917;font:400 14px/1.5 Manrope,Arial,sans-serif;width:100%}
+#query-form textarea{resize:vertical;min-height:112px}#query-form :is(input,select,textarea):focus-visible{outline:2px solid #686f65;outline-offset:2px}
+#query-form .query-handoff-note{font-size:12px;line-height:1.7;color:#595b53;margin:0;max-width:52ch}
+#query-form [data-commerce-error]:empty{display:none}#query-form [data-commerce-error]{margin:0;color:#982f25;font-size:13px}
+#query-form .query-submit{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#242820;color:#fff;min-height:50px;padding:14px 20px;border-radius:4px;transition:background .2s,transform .2s;margin:0}#query-form .query-submit:hover{background:#3e4537}#query-form .query-submit:active{transform:scale(.985)}
+@media(max-width:560px){#query-dialog{padding:24px!important}#query-dialog h2{font-size:36px}#query-form .commerce-form-grid{grid-template-columns:1fr}.query-introduction{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){#query-form .query-submit{transition:none}}
+
+.interior-hero{background:#0a0c0f url('/campaign/perfume-atmosphere-hero.png') center/cover no-repeat!important}
+
+#query-form .commerce-field{margin:0}#query-dialog .close{border:0;background:transparent;border-radius:50%}#query-dialog .close:hover{background:#e9e6de}#query-form input::placeholder,#query-form textarea::placeholder{color:#68675f;opacity:1}#query-form input,#query-form textarea{caret-color:#343d2e}#query-form ::selection{background:#dce3d1;color:#191917}
+
+.wash-typography{font-family:Audiowide,Arial,sans-serif!important;font-weight:400!important;letter-spacing:-.02em!important;line-height:1!important}
+.ulka-colour-wash .wash-controls{position:absolute;left:50%;top:calc(100% + 16px);bottom:auto;transform:translateX(-50%);z-index:5;gap:14px}
+.card-photo-controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;padding:6px;z-index:2}
+.card-photo-controls button{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;background:#f7f5f0dd;color:#191917;border:0;border-radius:50%;transition:background .2s,transform .2s}.card-photo-controls button:hover{background:#e5e2da}.card-photo-controls button:active{transform:scale(.92)}.card-photo-controls button:focus-visible{outline:2px solid #555;outline-offset:2px}
+.product-photo img.is-box-photo{mix-blend-mode:multiply!important}
+.route-splash{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:32px;background:#101214;color:#e9e5dc;opacity:1;transition:opacity 170ms ease-out;pointer-events:auto}.route-splash[hidden]{display:none}.route-splash.is-leaving{opacity:0;pointer-events:none}.route-splash p{font:400 clamp(26px,4vw,48px)/1.15 'Cormorant Garamond',Georgia,serif;text-align:center;max-width:25ch;margin:0;text-wrap:balance;letter-spacing:-.02em}
+@media(prefers-reduced-motion:reduce){.route-splash{display:none}.card-photo-controls button{transition:none}}

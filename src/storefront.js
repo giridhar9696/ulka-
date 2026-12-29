@@ -78,9 +78,9 @@ window.ulkaHeroSlides=perfumes.map(p=>({
  tags:['Unisex','50 ml','Extrait']
 }));
 window.ulkaShowcaseSlides=[
- {productId:1,src:'/products/nude-vanilla-cutout.png',alt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',word:'Vanilla',title:'Nude Vanilla',caption:'50 ml Extrait de Parfum · Warm & creamy',colour:'radial-gradient(ellipse at 28% 14%,#fff5de 0%,transparent 48%),linear-gradient(125deg,#7b5835 0%,#d7b98c 30%,#f5e5c8 48%,#b78b53 68%,#725033 100%)',ink:'#241b20'},
- {productId:2,src:'/products/oeno-water-cutout.png',alt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',word:'Water',title:'Oeno Water',caption:'50 ml Extrait de Parfum · Clean & cool',colour:'radial-gradient(ellipse at 28% 14%,#effdff 0%,transparent 48%),linear-gradient(125deg,#426f82 0%,#a8d4e3 30%,#e2f5fc 48%,#76aabd 68%,#345f75 100%)',ink:'#241b20'},
- {productId:3,src:'/products/candy-boo-cutout.png',alt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',word:'Candy',title:'Candy Boo',caption:'50 ml Extrait de Parfum · Sweet & bold',colour:'radial-gradient(ellipse at 28% 14%,#fff0f7 0%,transparent 48%),linear-gradient(125deg,#87566f 0%,#dca7c2 30%,#fce1ed 48%,#bb7b9d 68%,#76435f 100%)',ink:'#241b20'}
+ {productId:1,src:'/products/nude-vanilla-cutout.png',alt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',word:'VANILLA',title:'Nude Vanilla',caption:'50 ml Extrait de Parfum · Warm & creamy',colour:'radial-gradient(ellipse at 28% 14%,#fff5de 0%,transparent 48%),linear-gradient(125deg,#7b5835 0%,#d7b98c 30%,#f5e5c8 48%,#b78b53 68%,#725033 100%)',ink:'#241b20'},
+ {productId:2,src:'/products/oeno-water-cutout.png',alt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',word:'OENO',title:'Oeno Water',caption:'50 ml Extrait de Parfum · Clean & cool',colour:'radial-gradient(ellipse at 28% 14%,#effdff 0%,transparent 48%),linear-gradient(125deg,#426f82 0%,#a8d4e3 30%,#e2f5fc 48%,#76aabd 68%,#345f75 100%)',ink:'#241b20'},
+ {productId:3,src:'/products/candy-boo-cutout.png',alt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',word:'CANDY',title:'Candy Boo',caption:'50 ml Extrait de Parfum · Sweet & bold',colour:'radial-gradient(ellipse at 28% 14%,#fff0f7 0%,transparent 48%),linear-gradient(125deg,#87566f 0%,#dca7c2 30%,#fce1ed 48%,#bb7b9d 68%,#76435f 100%)',ink:'#241b20'}
 ];
 
 const REVIEWS_KEY='ulka.demo.reviews.v1';
@@ -110,6 +110,7 @@ function productCard(p,index=0){
   <div class="product-photo">
    <span class="product-badge">Save ₹${(p.originalPrice||1899)-p.price}</span>
    <button class="product-preview" data-product-open="${p.id}" aria-label="View ${esc(p.name)}"><img src="${photo}" alt="${esc(p.imageAlt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async"></button>
+   <div class="card-photo-controls" role="group" aria-label="${esc(p.name)} photos">${[-1,1].map(direction=>`<button type="button" data-card-photo="${p.id}" data-photo-step="${direction}" aria-label="${direction<0?'Previous':'Next'} photo of ${esc(p.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${direction<0?'m14 6-6 6 6 6':'m10 6 6 6-6 6'}"/></svg></button>`).join('')}</div>
    <button class="heart" data-like="${p.id}" aria-label="${liked.has(p.id)?'Remove '+esc(p.name)+' from wishlist':'Save '+esc(p.name)}" aria-pressed="${liked.has(p.id)}">${liked.has(p.id)?'♥':'♡'}</button>
   </div>
   <div class="product-info">
@@ -172,11 +173,8 @@ function renderProductPage(slugOrId){
   <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="${homeHref}">Home</a><span aria-hidden="true">/</span><a href="${colHref}">Collections</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span></nav>
   <div class="product-page-hero" data-product-id="${p.id}">
    <div class="product-gallery">
-    <div class="product-gallery-stage"><img id="product-main-image" src="${bottleSrc}" alt="${esc(p.imageAlt)}"></div>
-    <div class="product-gallery-thumbs" role="group" aria-label="Product photos">
-     <button type="button" class="product-gallery-thumb" data-gallery-src="${bottleSrc}" data-gallery-alt="${esc(p.imageAlt)}" aria-pressed="true"><img src="${bottleSrc}" alt=""><span>50 ml Bottle</span></button>
-     <button type="button" class="product-gallery-thumb" data-gallery-src="${boxSrc}" data-gallery-alt="${esc(p.boxImageAlt)}" aria-pressed="false"><img src="${boxSrc}" alt=""><span>Box Packing</span></button>
-    </div>
+    <div class="product-gallery-stage"><img id="product-main-image" data-box="${boxSrc}" data-bottle="${bottleSrc}" src="${bottleSrc}" alt="${esc(p.imageAlt)}"></div>
+
    </div>
    <div class="product-page-copy">
     <p class="product-page-kicker">${esc(p.category)} · ${esc(p.concentration)} · 50 ml</p>
@@ -243,6 +241,17 @@ function openProduct(id,options={}){
 }
 
 document.addEventListener('click',event=>{
+ const photoArrow=event.target.closest('[data-card-photo]');
+ if(photoArrow){
+  const p=perfumes.find(item=>item.id===Number(photoArrow.dataset.cardPhoto));
+  const image=photoArrow.closest('.product')?.querySelector('.product-preview img');
+  if(!p||!image)return;
+  const next=((Number(image.dataset.photoIndex)||0)+Number(photoArrow.dataset.photoStep)+2)%2;
+  image.dataset.photoIndex=String(next);image.src=asset(next?p.boxImage:p.image);image.alt=next?p.boxImageAlt:p.imageAlt;
+  image.classList.toggle('is-box-photo',next===1);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.25},{opacity:1}],{duration:220,easing:'ease-out'});
+  return;
+ }
  const thumb=event.target.closest('.product-gallery-thumb');
  if(thumb){
   const mainImg=document.getElementById('product-main-image');
@@ -261,7 +270,8 @@ document.addEventListener('click',event=>{
   const p=perfumes.find(item=>item.id===Number(buyBtn.dataset.buyNow));if(!p)return;
   const qtyInput=buyBtn.closest('[data-product-id]')?.querySelector('#detail-quantity');
   const qty=qtyInput?Math.max(1,Math.min(99,Number(qtyInput.value)||1)):1;
-  window.ulkaStartBuyNow?.({id:p.id,slug:p.slug,name:p.name,size:'50',qty,price:p.price,originalPrice:p.originalPrice,image:p.image,boxImage:p.boxImage});
+  if(!cart.some(item=>item.id===p.id)){cart.push({...p,size:'50',qty,price:p.price});updateBag();}
+  window.ulkaRouter?.navigate('/cart');
   return;
  }
  const trigger=event.target.closest('[data-product-open]');
@@ -385,3 +395,15 @@ function renderCartPage(){
  host.innerHTML=cart.length?`<div class="cart-lines">${cart.map((item,index)=>`<article class="cart-line"><a href="/product/${esc(item.slug)}" class="cart-bottle"><img src="${esc(asset(item.image))}" alt="${esc(item.name)} bottle"></a><div class="cart-item-copy"><a href="/product/${esc(item.slug)}"><h2>${esc(item.name)}</h2></a><p>Unisex · ${esc(item.size)} ml · Extrait de Parfum</p><span>${money(item.price)}</span><div class="cart-quantity"><button data-qty="${index}" data-delta="-1" aria-label="Decrease ${esc(item.name)} quantity">−</button><output aria-label="${esc(item.name)} quantity">${item.qty}</output><button data-qty="${index}" data-delta="1" aria-label="Increase ${esc(item.name)} quantity" ${item.qty>=99?'disabled':''}>+</button></div><button class="cart-remove" data-remove-bag="${item.id}" aria-label="Remove ${esc(item.name)} from cart">Remove</button></div><strong class="cart-line-total">${money(item.price*item.qty)}</strong></article>`).join('')}</div><aside class="cart-summary"><p class="personal-eyebrow">Your selection</p><h2>Order summary</h2><dl><dt>Subtotal</dt><dd>${money(total)}</dd></dl><p>Delivery details are confirmed at checkout.</p><button data-cart-checkout class="commerce-primary">Continue to checkout <span aria-hidden="true">↗</span></button><a href="/collections">Continue exploring</a></aside>`:'<div class="personal-empty"><p>Make room for your signature.</p><span>Your bag is waiting for its first fragrance.</span><a href="/collections">Explore the collection <span aria-hidden="true">↗</span></a></div>';
 }
 window.ulkaRenderCartPage=renderCartPage;
+
+let photoIndex=0;
+setInterval(()=>{
+ if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const image=document.querySelector('#product-main-image, #story > img');
+ if(!image)return;
+ photoIndex++;
+ const sources=image.id==='product-main-image'?[image.dataset.bottle,image.dataset.box]:perfumes.map(p=>asset(p.image));
+ const next=sources[photoIndex%sources.length];
+ const preload=new Image();preload.src=next;
+ preload.onload=()=>{if(!image.isConnected)return;image.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(5px)'}],{duration:350,fill:'forwards'}).onfinish=()=>{image.src=next;image.alt=image.id==='product-main-image'?(photoIndex%2?'Fragrance presentation box':'Fragrance bottle'):'ULKA '+perfumes[photoIndex%3].name+' bottle';image.animate([{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'blur(0px)'}],{duration:650,fill:'forwards'});};};
+},4000);

@@ -336,20 +336,24 @@
     </div>`;
   }
 
+  window.ulkaQueryWhatsAppHref=entry=>{
+    const text=['Hello ULKA, I would like some help.', '', 'Name: '+entry.name, 'Contact: '+entry.contact, 'Topic: '+entry.category, ...(entry.orderId?['Order reference: '+entry.orderId]:[]), '', entry.message].join('\n');
+    return 'https://wa.me/918688196884?text='+encodeURIComponent(text);
+  };
+
   // Persistent Query Tab -> Dialog & Local Storage for Future Admin Dashboard
   function renderQueryDialog(){
     if(!queryBody)return;
     const u=user();
-    const recent=queries.slice().reverse().slice(0,5);
-    queryBody.innerHTML=`<p class="commerce-demo">Have a question about sizing, orders, or Ekart/Shiprocket tracking? Submit your issue here — all queries are logged for the ULKA Admin Dashboard.</p>
+    queryBody.innerHTML=`<p class="query-introduction">Tell us what you need. Our team can help you choose a fragrance or answer an order question.</p>
     <form id="query-form">
-     <div class="commerce-form-grid">${input('name','Your name',`maxlength="80" value="${esc(u?.name||'')}"`)}${input('contact','Mobile number or email',`maxlength="120" value="${esc(u?.mobile||u?.email||'')}"`)}</div>
-     <div class="commerce-form-grid">${input('orderId','Order ID (optional)',`maxlength="40" placeholder="ULKA-ORD-..."`,false)}<label class="commerce-field">Topic<select name="category"><option value="Order & Tracking">Order &amp; Tracking</option><option value="Product Inquiry">Product Inquiry</option><option value="Payment / Checkout">Payment / Checkout</option><option value="Other">Other</option></select></label></div>
-     <label class="commerce-field">Your query / issue<textarea name="message" rows="4" maxlength="800" placeholder="Describe your query..." required></textarea></label>
+     <div class="commerce-form-grid">${input('name','Your name',`autocomplete="name" maxlength="80" value="${esc(u?.name||'')}"`)}${input('contact','Email or mobile number',`autocomplete="email" maxlength="120" value="${esc(u?.mobile||u?.email||'')}"`)}</div>
+     <div class="commerce-form-grid"><label class="commerce-field">What can we help with?<select name="category"><option value="Product Inquiry">Choosing a fragrance</option><option value="Order & Tracking">Order &amp; delivery</option><option value="Payment / Checkout">Payment &amp; checkout</option><option value="Other">Something else</option></select></label>${input('orderId','Order reference (optional)',`maxlength="40" placeholder="Your order number"`,false)}</div>
+     <label class="commerce-field">Your message<textarea name="message" rows="4" maxlength="800" placeholder="How can we help?" required></textarea></label>
      ${failure}
-     <button type="submit" class="commerce-primary">Submit query</button>
-    </form>
-    ${recent.length?`<div style="margin-top:24px;padding-top:18px;border-top:1px solid #e5e5e5"><h4>Submitted queries (${queries.length} total logged)</h4>${recent.map(q=>`<div class="review-card" style="margin-bottom:10px;padding:12px"><div class="review-card-top"><strong>${esc(q.id)} · ${esc(q.category)}</strong><small>${esc(q.status)}</small></div><p style="margin:4px 0">${esc(q.message)}</p><small>${esc(q.name)} · ${new Date(q.createdAt).toLocaleString('en-IN')}</small></div>`).join('')}</div>`:''}`;
+     <p class="query-handoff-note">WhatsApp will open with your details prefilled. Review your message there before sending.</p>
+     <button type="submit" class="commerce-primary query-submit">Continue to WhatsApp <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>`;
   }
 
   if(queryDialog){
@@ -370,8 +374,7 @@
         if(!entry.name||!entry.contact||!entry.message)throw Error('Enter your name, contact and message.');
         saveQueries([...queries,entry]);
         window.ulkaQueries=queries;
-        renderQueryDialog();
-        window.ulkaToast?.('Query logged ('+entry.id+') for Admin review.');
+        window.location.assign(window.ulkaQueryWhatsAppHref(entry));
       }catch(e){error(queryBody,e.message)}
     });
   }

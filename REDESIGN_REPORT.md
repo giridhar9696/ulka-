@@ -69,3 +69,55 @@ Validation: production build/TypeScript, updated six-route/history/search tests,
 - Added a 28px black announcement above the navbar on shared routes, with metallic-grey text: “50 ml Extrait de Parfum · Three unisex signatures · ₹1,499 launch price”. Duplicate tracks loop seamlessly; hover or keyboard focus pauses the motion, and reduced motion shows static copy. The intro reserves the bar's height and reveals its text after the opening.
 
 Validation: production build/TypeScript, coin geometry/material/return assertions, splash animation assertions, six-route/product/search/history checks and diff whitespace check pass. Desktop browser verification showed the FAQ coin changing from relief face to edge and reverse while scrolling, and the contact button opened the query form. A 390 × 844 mobile check confirmed the 28px bar/header spacing and no horizontal overflow; the hero link is absent. The full legacy aggregate suite and physical mobile hardware were not checked. No deployment or GitHub write was performed.
+
+## Reference campaign update
+
+Open polished grey turtle reduced 15%, with no circular backing. Turtle geometry and custom SVG wordmark are reference-based recreations. Original-resolution supplied backgrounds now serve the showcase, with cream, blue and pink lettering. The new dark hero uses a charcoal-treated citrus composition. Gallery thumbnails and showcase introduction/Discover button removed. Product bottle/box and About bottles alternate every four seconds using softened crossfades, disabled for reduced motion. About signatures use warm ivory and fragrance-coloured surfaces. Cart links and FAQ action have button styling and hover/press feedback. Footer includes the supplied address and telephone. Buy now opens Cart and retains existing quantities.
+
+Production build, coin geometry/return, intro, storefront quantity-retention and route checks pass. Browser verified rendered hero and Buy now retaining a quantity of two. Preview runs at http://127.0.0.1:5174/. Full legacy aggregate and physical mobile testing were not performed. Changes remain local.
+
+## Round turtle coin revision
+
+Restored a dark polished-grey circular coin with raised turtle detail and six shell openings cut through its thickness. Showcase lettering is black, and the blue edition reads Oeno. Hero motion gently oscillates over a ten-second cycle. Pointer and keyboard interaction pause that motion. Release waits two seconds, eases to the initial pose, then resumes automatic motion. Reduced motion disables automatic movement. FAQ scroll rotation remains independent. Browser checked the round coin and drag/return interaction. Build and targeted geometry/return checks pass. Model remains a reference-based interpretation.
+
+## Full turtle openings and navbar handoff
+
+Extended coin backing cutouts to the neck, leg details, eye/dots and lower curved detail. Removed filled accent studs and the rail that covered the lower opening. Ray-intersection checks verify the neck and accent openings pass through the coin backing. The turtle remains a modeled interpretation.
+
+Replaced the generated legacy icon-dock navigation fallback with the same editorial navigation used by React. This removes the old navbar before React mounting, including any reveal triggered by the intro deadline. Existing wordmark reveal/glide and reduced-motion cleanup remain intact. Intro tests now assert that generated header markup contains the current navigation and no legacy dock items.
+
+## Perfume atmosphere and WhatsApp query redesign
+
+Generated a new dark charcoal, glass and fragrance-mist hero photograph at public/campaign/perfume-atmosphere-hero.png. It replaces the supplied ingredient image. Prompt requested a minimal perfume-brand composition with a calm dark center, smoky crystal glass at the edge and a trace of vapor. No bottle or lettering is embedded in the image.
+
+The turtle shell has a lower profile and the neck now ends with a visible gap from the body detail. Shared coin openings and manual drag/idle behavior are preserved. The model is a reference-based interpretation rather than an exact scan.
+
+About bottle images and buttons have transparent CSS backgrounds and no borders, allowing their outer fragrance-colour surfaces to continue behind them. Product titles are black, and the header SVG is black on light routes. The showcase count/progress row is removed. Its animation clock runs on an invisible element so automatic slide changes remain active.
+
+The centered query dialog inherits ULKA's ivory surface, serif heading and restrained dark action. It stacks fields on phones, shows validation errors and explains that WhatsApp opens for review before sending. Submission preserves local query logging and redirects to https://wa.me/918688196884 with an encoded greeting, name, contact, topic, optional order reference and question. The previously supplied contact number was used. No message is sent automatically.
+
+Validation completed with production build and TypeScript, geometry/return assertions, route/history/search checks, intro checks, and a new query test covering invalid fields, local persistence, destination and special-character encoding. The test intercepts navigation and sends no message. Browser verified centered desktop/mobile dialog, 390px document width with no overflow, transparent About images, black titles, black light-page logo, new hero and invisible running carousel timer. Impeccable's shot launcher could not launch its browser, so rendered verification used ECC browser screenshots. Full legacy aggregate and physical mobile devices were not tested. Changes remain local.
+
+## Source-traced embedded turtle coin
+
+Replaced the hand-drawn raised turtle and decorative rim meshes with a single extruded coin mesh. Six cutout contours were traced from the alpha silhouette of the supplied IMG_8676.PNG, preserving its shell pattern, curved feet, tail and open-ended neck. The six enclosed shell areas remain grey metal. Tiny alpha speckles were excluded and the traced contours were fitted with smooth cubic curves. All motif features, including the eye, dots and lower curve, cut completely through the coin. Both faces use the same polished grey material, and the back naturally shows the mirror image. A 0.003-unit bevel softens the walls without raised turtle relief. Existing 15% scale reduction, idle motion, drag and delayed return remain.
+
+Source reference is retained as public/campaign/turtle-reference.png. scripts/trace-turtle.py regenerates src/turtle-contours.ts and a matching vector fallback from that image using OpenCV. The website loads the generated geometry data and has no OpenCV runtime dependency. The exact original gold lighting and texture are replaced with polished grey as requested. The web geometry includes enclosed metal sections following the source design and is intended for visual use, rather than a fabrication-ready connected stencil.
+
+Validation includes finite geometry, a single body with no raised overlays, polished material, thickness bounds and ray tests at ten independent source-image positions covering shell, neck, feet, tail, eye, dots and curve. Every opening is checked from front and back, with retained metal checked separately. The existing two-second return, cancellation, resumption, reduced-motion and splash tests pass. Production build and TypeScript pass. ECC screenshots verified desktop and mobile rendering. No deployment was performed.
+
+## Showcase typography, image arrows and route transition
+
+VANILLA, OENO and CANDY now use self-hosted Audiowide, a reference-inspired futuristic font. It is a stylistic match rather than the unidentified exact typeface in the supplied sample. Each word scales to fit its length, with black uppercase lettering. Showcase arrows now sit 16px below the bottle wrapper on desktop and mobile.
+
+Shared product cards have accessible previous/next controls for their bottle and box photos. Switching does not navigate; the main image still opens the product page. This applies wherever the shared cards render, including the homepage, catalogue, related products and wishlist. Box photos blend against the paper surface. The outer coin edge has a rounded elliptical rim with 32 radial and 256 circumferential segments, sharing the coin material and face thickness. The hollow turtle geometry and interaction are retained.
+
+All internal route changes show a dark overlay with one short fragrance-description sentence from the existing product copy. The serif copy appears for 380ms and fades over 170ms, giving a 550ms transition. Initial loading keeps its existing brand intro. Same-page actions do not replay the transition. Rapid navigation cancels the previous timer, browser history is covered, Escape dismisses it, reduced motion skips it, and router disposal removes its DOM and timers. Main content exposes aria-busy while the overlay is active.
+
+Validation: production build/TypeScript, geometry/front-back cutouts and return tests, route/history/search tests, existing intro and storefront checks, and a new focused route/photo test pass. The new test covers transition phases, rapid/history navigation, disposal, reduced motion, and bottle/box switching across all three cards. Browser verified desktop and 390px mobile typography, arrow positions, card switching, dark serif transition and rounded rim. Physical mobile hardware and the full legacy aggregate suite were not tested. Changes remain local.
+
+## Autonomous coin motion release
+
+Hero coin now completes a slow 24-second turn with eased speed, subtle horizontal/vertical floating and a small tilt. The phase loop returns to an equivalent pose at its boundary. Dragging pauses the automatic motion and follows pointer input with time-based quaternion damping. Release eases the final drag over 180ms, waits two seconds, returns position and orientation over 1.15 seconds, then resumes the automatic loop. The delayed return captures its starting quaternion when it actually begins, preserving continuity after the release ease. New drags cancel pending return/release tweens. Reduced motion retains direct interaction and disables automatic motion. FAQ scroll-driven rotation remains independent.
+
+Validation includes the existing through-cut front/back geometry checks, idle float/full-turn loop/pause assertions and the late-start quaternion handoff. This release includes the accumulated approved local redesign changes since commit 698fb00.

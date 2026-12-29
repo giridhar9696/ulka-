@@ -1,4 +1,5 @@
 "use client";
+import "@fontsource/audiowide/400.css";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -218,7 +219,7 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
   const ms = duration * 1000;
   const moving = (name: string, delay = 0) => (prev ? `${name} ${ms}ms ${EASE} ${delay}ms both` : undefined);
   const word = (i: number, leaving: boolean) => (
-    <div key={leaving ? `out-${i}-${index}` : `in-${i}`} aria-hidden="true" className={`[grid-area:1/1] whitespace-nowrap ${leaving ? "wash-leave" : ""}`} style={{ color: slides[i].ink ?? "#fff" }}>
+    <div key={leaving ? `out-${i}-${index}` : `in-${i}`} aria-hidden="true" className={`[grid-area:1/1] whitespace-nowrap ${leaving ? "wash-leave" : ""}`} style={{ color: "#000", fontSize: `clamp(3rem,${94 / (slides[i].word.length * .85)}vw,24rem)` }}>
       {[...slides[i].word].map((ch, k) => (
         <span key={k} className="wash-move inline-block" style={{ ["--dir" as string]: dir, animation: moving(leaving ? "wash-down" : "wash-up", k * 45 + (leaving ? 0 : 120)) }}>
           {ch === " " ? " " : ch}
@@ -244,11 +245,11 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
       style={{ color: slide.ink ?? "#fff" }}
     >
       {/* The colour: the old one stays underneath while the new one washes across from the side we're heading. */}
-      <div aria-hidden="true" className="absolute inset-0" style={{ background: slides[prev ? prev.index : index].colour }} />
-      <div key={`wash-${index}`} aria-hidden="true" className="wash-move absolute inset-0" style={{ background: slide.colour, animation: moving(dir > 0 ? "wash-from-right" : "wash-from-left") }} />
+      <div aria-hidden="true" className="absolute inset-0" style={{ background: `url(/campaign/${["vanilla","water","candy"][prev ? prev.index : index]}-scene.png) center/cover` }} />
+      <div key={`wash-${index}`} aria-hidden="true" className="wash-move absolute inset-0" style={{ background: `url(/campaign/${["vanilla","water","candy"][index]}-scene.png) center/cover`, animation: moving(dir > 0 ? "wash-from-right" : "wash-from-left") }} />
 
       {/* The giant word, clipped top and bottom only. On a phone it sits higher, so the photo only overlaps its foot. */}
-      <div className="absolute inset-x-0 top-[31%] grid -translate-y-1/2 justify-items-center py-[0.12em] text-[32vw] sm:top-1/2 sm:text-[clamp(6rem,27vw,26rem)] leading-[0.8] font-semibold tracking-[-0.06em] [clip-path:inset(0_-50vw)]">
+      <div className="wash-typography absolute inset-x-0 top-[31%] grid -translate-y-1/2 justify-items-center py-[0.12em] text-[32vw] sm:top-1/2 sm:text-[clamp(6rem,27vw,26rem)] leading-[0.8] font-semibold tracking-[-0.06em] [clip-path:inset(0_-50vw)]">
         {prev && prev.index !== index && word(prev.index, true)}
         {word(index, false)}
       </div>
@@ -259,6 +260,21 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
           {prev && prev.index !== index && photo(prev.index, true)}
           {photo(index, false)}
         </div>
+          <div className="wash-controls pointer-events-auto flex items-center gap-3">
+            {[-1, 1].map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => go(index + d)}
+                aria-label={d < 0 ? "Previous slide" : "Next slide"}
+                className="grid size-12 place-items-center wash-arrow transition-[background-color,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-current/15 active:scale-[0.94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d={d < 0 ? "M11 4 6 9l5 5" : "m7 4 5 5-5 5"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            ))}
+          </div>
       </div>
 
       <div className="pointer-events-none absolute inset-x-[5vw] bottom-[5vh]">
@@ -270,34 +286,13 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
             <Swap index={index} prev={prev} delay={90} className="mt-1 text-[16px] leading-[22px]">
               {(i) => slides[i].caption ?? ""}
             </Swap>
-            {onSelect&&<button type="button" className="wash-discover pointer-events-auto" onClick={()=>{manualPause.current=true;state.current.timer?.pause();onSelect(slide)}}><span className="wash-button-copy"><span>Discover fragrance</span><span aria-hidden="true">Discover fragrance</span></span><span className="wash-button-arrow" aria-hidden="true">↗</span></button>}
+
           </div>
-          <div className="pointer-events-auto flex items-center gap-3">
-            {[-1, 1].map((d) => (
-              <button
-                key={d}
-                type="button"
-                onClick={() => go(index + d)}
-                aria-label={d < 0 ? "Previous slide" : "Next slide"}
-                className="grid size-12 place-items-center rounded-full ring-1 ring-current/35 transition-[background-color,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-current/15 active:scale-[0.94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-              >
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <path d={d < 0 ? "M11 4 6 9l5 5" : "m7 4 5 5-5 5"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            ))}
-          </div>
+
         </div>
-        <div className="mt-6 flex items-center gap-4 text-[14px] font-medium tabular-nums">
-          <Swap index={index} prev={prev}>
-            {(i) => String(i + 1).padStart(2, "0")}
-          </Swap>
-          <div aria-hidden="true" className="relative h-px flex-1 bg-current/25">
-            <div ref={line} className="absolute inset-0 origin-left scale-x-0 bg-current" />
-          </div>
-          <span>{String(n).padStart(2, "0")}</span>
-        </div>
+
       </div>
+      <div ref={line} hidden aria-hidden="true" />
       <p className="sr-only" aria-live="polite">
         Slide {index + 1} of {n}: {slide.title}
       </p>

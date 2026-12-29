@@ -35,10 +35,25 @@
     });
     if(standalone)fragment.querySelectorAll('a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   }
+  const splash=document.createElement('div');splash.className='route-splash';splash.hidden=true;splash.setAttribute('aria-hidden','true');
+  const sentence=document.createElement('p');splash.append(sentence);document.body.append(splash);
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let holdTimer,exitTimer,transitionIndex=0;
+  const descriptions=['Creamy vanilla, soft florals and musk.','Fresh, airy and effortless.','Sweet, playful and bold.'];
+  function endTransition(){clearTimeout(holdTimer);clearTimeout(exitTimer);splash.hidden=true;splash.classList.remove('is-leaving');main.removeAttribute('aria-busy');}
+  function showTransition(route){
+    endTransition();if(motion.matches)return;
+    const product=perfumes.find(p=>p.slug===route.productSlug);
+    const index=product?perfumes.indexOf(product):transitionIndex++%descriptions.length;
+    sentence.textContent=descriptions[index];splash.hidden=false;main.setAttribute('aria-busy','true');
+    holdTimer=setTimeout(()=>{splash.classList.add('is-leaving');exitTimer=setTimeout(endTransition,170);},380);
+  }
+  listen(motion,'change',endTransition);listen(window,'pagehide',endTransition);
   function commit(url){
     const key=clean(url.pathname)+url.search;
     if(key===currentKey){window.scrollTo({top:0,behavior:'instant'});return}
     const first=currentKey===null;currentKey=key;currentRoute=resolve(url);
+    if(!first)showTransition(currentRoute);
     window.ulkaDisposeHeroVideo?.();
     document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());closeMenus();
     const template=document.getElementById('page-'+currentRoute.page);
@@ -113,8 +128,8 @@
   const searchBtn=document.getElementById('search');if(searchBtn)searchBtn.onclick=()=>{search();document.getElementById('search-dialog').showModal();input?.focus()};
   const menuBtn=document.getElementById('menu');if(menuBtn)menuBtn.onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
   listen(document,'click',event=>{if(!event.target.closest('.hero-nav'))closeMenus()});
-  listen(window,'keydown',event=>{if(event.key==='Escape')closeMenus()});
-  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
+  listen(window,'keydown',event=>{if(event.key==='Escape'){closeMenus();endTransition()}});
+  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
   window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
   if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   commit(readURL());

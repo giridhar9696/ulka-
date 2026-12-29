@@ -3,9 +3,9 @@ const script=fs.readFileSync('src/storefront.js','utf8');
 assert(script);const nodes=new Map(),listeners={};
 function node(selector){if(!nodes.has(selector))nodes.set(selector,{value:'50',textContent:'',innerHTML:'',attrs:{},classList:{add(){},remove(){},toggle(){return false}},setAttribute(key,value){this.attrs[key]=value},showModal(){this.open=true},close(){this.open=false},querySelector(){return null},addEventListener(){}});return nodes.get(selector)}
 const document={querySelector:node,querySelectorAll:()=>[],addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn),getElementById:node};
-const ctx=vm.createContext({document,window:{ulkaPageConfig:{}},setTimeout:()=>1,clearTimeout(){},Set,localStorage:{getItem(){return null},setItem(){}}});vm.runInContext(script,ctx);
+const ctx=vm.createContext({document,window:{ulkaPageConfig:{}},setInterval:()=>1,setTimeout:()=>1,clearTimeout(){},Set,localStorage:{getItem(){return null},setItem(){}}});vm.runInContext(script,ctx);
 const read=expression=>vm.runInContext(expression,ctx);
-const click=(selector,data)=>listeners.click.forEach(fn=>fn({target:{closest:query=>query===selector?{dataset:data}:null}}));
+const click=(selector,data)=>listeners.click.forEach(fn=>fn({target:{closest:query=>query===selector?{dataset:data,closest:()=>null}:null}}));
 assert.equal(read('perfumes.length'),3);
 assert.equal(read('perfumes.every(p=>p.category==="Unisex"&&p.price===1499&&p.originalPrice===1899)'),true);
 assert.equal(read('cart.length'),0);
@@ -23,4 +23,5 @@ for(const [filter,count]of [['All',3],['Warm',1],['Fresh',1],['Playful',1]]){
 }
 ctx.window.ulkaRouter={navigate:path=>{ctx.window.__path=path}};node('#bag').onclick();assert.equal(ctx.window.__path,'/cart');
 node('#account').onclick();assert.equal(node('#account-dialog').open,true);
+click('[data-buy-now]',{buyNow:'1'});assert.equal(ctx.window.__path,'/cart');const current=read('cart.find(i=>i.id===1).qty');click('[data-buy-now]',{buyNow:'1'});assert.equal(read('cart.find(i=>i.id===1).qty'),current);
 console.log('Passed: 3 unisex perfumes, filters, Add/remove bag toggle, cart quantities, subtotals and cart-page navigation.');

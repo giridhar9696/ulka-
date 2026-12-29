@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createMedallion } from './coin-model';
 import { createCoinReturn } from './coin-return';
+import { createCoinIdle } from './coin-idle';
 
 gsap.registerPlugin(useGSAP,ScrollTrigger);
 
@@ -36,27 +37,32 @@ export function CoinHero({compact=false}:{compact?:boolean}){
    if(chapter)gsap.to(scrollPose.rotation,{y:Math.PI*2,ease:'none',scrollTrigger:{trigger:chapter,start:'top center',end:'bottom center',scrub:.6,invalidateOnRefresh:true}});
   });
   const home=coin.quaternion.clone(),motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const returning=createCoinReturn(coin.quaternion,home,()=>motion.matches);
-  let dragging=false,px=0,py=0;
-  const down=(e:PointerEvent)=>{returning.cancel();dragging=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('dragging');};
-  const move=(e:PointerEvent)=>{if(!dragging)return;const q=new THREE.Quaternion().setFromEuler(new THREE.Euler((e.clientY-py)*.012,(e.clientX-px)*.012,0));coin.quaternion.premultiply(q);px=e.clientX;py=e.clientY;};
-  const up=()=>{if(!dragging)return;dragging=false;el.classList.remove('dragging');returning.schedule();};
+  const idle=createCoinIdle(coin,compact||motion.matches);
+  let positionReturn:gsap.core.Tween|undefined,dragFinish:gsap.core.Tween|undefined;
+  const returning=createCoinReturn(coin.quaternion,home,()=>motion.matches,()=>{if(!compact&&!motion.matches)idle.restart();});
+  let dragging=false,px=0,py=0,lastFrame=0;
+  const dragTarget=coin.quaternion.clone();
+  const cancelInteraction=()=>{idle.pause();returning.cancel();positionReturn?.kill();dragFinish?.kill();};
+  const returnHome=()=>{returning.schedule();positionReturn?.kill();positionReturn=gsap.to(coin.position,{x:0,y:0,z:0,delay:2,duration:motion.matches?0:1.15,ease:'power2.inOut'});};
+  const down=(e:PointerEvent)=>{if(dragging||!e.isPrimary||e.button!==0)return;cancelInteraction();dragTarget.copy(coin.quaternion);dragging=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('dragging');};
+  const move=(e:PointerEvent)=>{if(!dragging)return;const q=new THREE.Quaternion().setFromEuler(new THREE.Euler((e.clientY-py)*.009,(e.clientX-px)*.009,0));dragTarget.premultiply(q);px=e.clientX;py=e.clientY;};
+  const up=()=>{if(!dragging)return;dragging=false;el.classList.remove('dragging');const from=coin.quaternion.clone(),to=dragTarget.clone(),progress={value:0};dragFinish=gsap.to(progress,{value:1,duration:motion.matches?0:.18,ease:'power2.out',onUpdate:()=>coin.quaternion.slerpQuaternions(from,to,progress.value)});returnHome();};
   const key=(e:KeyboardEvent)=>{
    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
-   e.preventDefault();returning.cancel();
-   if(e.key==='Home')coin.quaternion.copy(home);
-   else{coin.quaternion.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(e.key==='ArrowUp'?-.18:e.key==='ArrowDown'?.18:0,e.key==='ArrowLeft'?-.18:e.key==='ArrowRight'?.18:0,0)));returning.schedule();}
+   e.preventDefault();cancelInteraction();
+   if(e.key==='Home'){coin.quaternion.copy(home);coin.position.set(0,0,0);if(!compact&&!motion.matches)idle.restart();}
+   else{coin.quaternion.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(e.key==='ArrowUp'?-.18:e.key==='ArrowDown'?.18:0,e.key==='ArrowLeft'?-.18:e.key==='ArrowRight'?.18:0,0)));returnHome();}
   };
-  const reduce=()=>{if(motion.matches){returning.cancel();coin.quaternion.copy(home);}};
+  const reduce=()=>{cancelInteraction();coin.position.set(0,0,0);coin.quaternion.copy(home);coin.position.set(0,0,0);if(!compact&&!motion.matches)idle.restart();};
   el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);el.addEventListener('keydown',key);motion.addEventListener('change',reduce);
   const resize=new ResizeObserver(()=>{camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);});resize.observe(el);
   let announced=false;
-  const visible=new IntersectionObserver(([entry])=>{renderer.setAnimationLoop(entry.isIntersecting?()=>{renderer.render(scene,camera);if(!announced&&!compact){announced=true;window.dispatchEvent(new Event('ulka:coin-ready'));}}:null);});visible.observe(el);
+  const visible=new IntersectionObserver(([entry])=>{renderer.setAnimationLoop(entry.isIntersecting?(now)=>{const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):1/60;lastFrame=now;if(dragging){if(motion.matches)coin.quaternion.copy(dragTarget);else coin.quaternion.slerp(dragTarget,1-Math.exp(-30*dt));}renderer.render(scene,camera);if(!announced&&!compact){announced=true;window.dispatchEvent(new Event('ulka:coin-ready'));}}:null);});visible.observe(el);
   return()=>{
-   returning.cancel();scrollMedia.revert();resize.disconnect();visible.disconnect();renderer.setAnimationLoop(null);
+   positionReturn?.kill();dragFinish?.kill();idle.kill();returning.cancel();scrollMedia.revert();resize.disconnect();visible.disconnect();renderer.setAnimationLoop(null);
    el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('lostpointercapture',up);el.removeEventListener('keydown',key);motion.removeEventListener('change',reduce);
    dispose();keyLight.shadow.map?.dispose();env.dispose();renderer.dispose();renderer.domElement.remove();
   };
  },{scope:host,dependencies:[compact],revertOnUpdate:true});
- return <div className={compact?'coin-mark':'coin-hero'}><div className="coin-stage" ref={host} tabIndex={0} role="img" aria-label={`Silver turtle medallion. ${compact?'Rotates as you scroll. ':''}Drag to rotate; returns to its original orientation after release. Arrow keys rotate; Home resets.`}>{failed&&<img src="/campaign/coin-reference.png" alt="Silver turtle medallion"/>}</div>{!compact&&<p className="coin-instruction">Drag to explore</p>}</div>;
+ return <div className={compact?'coin-mark':'coin-hero'}><div className="coin-stage" ref={host} tabIndex={0} role="img" aria-label={`Silver turtle medallion. ${compact?'Rotates as you scroll. ':'Gently rotates automatically. '}Drag to rotate; returns to its original orientation after two seconds. Arrow keys rotate; Home resets.`}>{failed&&<img src="/campaign/turtle-coin-fallback.svg" alt="Silver turtle medallion"/>}</div>{!compact&&<p className="coin-instruction">Drag to explore</p>}</div>;
 }
