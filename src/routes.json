@@ -43,5 +43,13 @@
     "icon": "collections",
     "title": "Your bag — ULKA",
     "navigation": false
+  },
+  {
+    "path": "/checkout/address",
+    "page": "address",
+    "icon": "collections",
+    "label": "Delivery address",
+    "title": "Delivery address — ULKA",
+    "navigation": false
   }
 ]

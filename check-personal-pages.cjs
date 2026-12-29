@@ -16,7 +16,7 @@ click('[data-add="1"]');assert.equal(w.ulkaBag.getItems().length,0);assert.equal
 click('[data-like="1"]');click('#wishlist');assert.equal(w.location.pathname,'/wishlist');assert.equal(d.querySelectorAll('#wishlist-products .product').length,1);assert(!d.querySelector('#wishlist-dialog'));
 click('[data-add="1"]');click('#bag');assert.equal(w.location.pathname,'/cart');assert(d.querySelector('.cart-line'));assert.equal(d.querySelector('#bag-dialog').open,false);
 click('[data-qty][data-delta="1"]');assert.equal(w.ulkaBag.getItems()[0].qty,2);assert.equal(d.querySelector('.cart-line-total').textContent,'₹2,998');
-click('[data-cart-checkout]');assert.equal(d.querySelector('#account-dialog').open,true);d.querySelector('#account-dialog').close();
+click('[data-cart-checkout]');assert.equal(w.location.pathname,'/checkout/address');assert(d.querySelector('#address-page-form'));click('[data-address-signin]');assert.equal(d.querySelector('#account-dialog').open,true);d.querySelector('#account-dialog').close();
 w.ulkaRouter.navigate('/product/nude-vanilla');click('[data-add="1"]');assert.equal(w.ulkaBag.getItems().length,0,'Remove the whole edition, including quantity > 1');
 d.querySelector('#detail-quantity').value='';click('[data-add="1"]');assert.equal(w.ulkaBag.getItems().length,0,'Reject an empty quantity instead of storing zero bottles');
 d.querySelector('#detail-quantity').value='3';click('[data-add="1"]');assert.equal(w.ulkaBag.getItems()[0].qty,3);

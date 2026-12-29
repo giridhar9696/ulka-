@@ -19,10 +19,15 @@
 
 </template><template id="page-unisex"><section class="collection catalogue-grid" id="collection"><div class="catalogue-intro"><a class="catalogue-home" href="/">Home</a><h1 id="collection-title">Unisex Extrait de Parfum</h1><div class="catalogue-meta"><p>Three launch signatures in 50 ml crystal glass. Crafted for all.</p><p id="collection-count" aria-live="polite"></p></div></div><div class="filters catalogue-filters" aria-label="Filter unisex fragrances"><button data-filter="All" aria-pressed="true">All</button></div><div class="products" id="products"></div></section>
 
-</template><template id="page-wishlist"><section class="personal-hero" aria-labelledby="wishlist-title"><p class="personal-eyebrow">ULKA · Wishlist</p><h1 id="wishlist-title">Your private collection.</h1><p>The fragrances you want to come back to.</p></section>
+</template><template id="page-wishlist"><section class="personal-hero personal-hero--wishlist" aria-labelledby="wishlist-title"><p class="personal-eyebrow">ULKA · Wishlist</p><h1 id="wishlist-title">Your private collection.</h1><p>The fragrances you want to come back to.</p></section>
 <section class="collection personal-collection" aria-label="Saved fragrances"><div class="personal-toolbar"><p id="wishlist-count" aria-live="polite">0 saved fragrances</p><a href="/collections">Continue exploring <span aria-hidden="true">↗</span></a></div><div class="products" id="wishlist-products"></div></section>
-</template><template id="page-cart"><section class="personal-hero" aria-labelledby="cart-title"><p class="personal-eyebrow">ULKA · Your bag</p><h1 id="cart-title">A signature, selected.</h1><p>Your next everyday ritual starts here.</p></section>
+</template><template id="page-cart"><section class="personal-hero personal-hero--cart" aria-labelledby="cart-title"><p class="personal-eyebrow">ULKA · Your bag</p><h1 id="cart-title">A signature, selected.</h1><p>Your next everyday ritual starts here.</p></section>
 <section class="collection personal-collection" aria-label="Shopping bag"><div class="personal-toolbar"><p id="cart-count" aria-live="polite">0 bottles in your bag</p><a href="/wishlist">View wishlist <span aria-hidden="true">↗</span></a></div><div id="cart-content" aria-live="polite"></div></section>
+</template><template id="page-address"><section class="address-page" aria-labelledby="address-title">
+  <a class="address-back" href="/cart">Back to your bag</a>
+  <div class="address-heading"><h1 id="address-title">Where shall we send it?</h1><p>Your signature, delivered to your door.</p></div>
+  <div id="address-page-content"></div>
+</section>
 </template><template id="page-product"><section class="product-page-wrap" id="product-page-root" aria-live="polite"></section>
 </template><script data-ulka-storefront>
 const perfumes=[
@@ -495,7 +500,7 @@ setInterval(()=>{
     const u=user();if(!u){renderAuth();return}
     const orders=db.orders.filter(o=>o.userId===u.id).slice().reverse();
     const defaultAddr=u.addresses?.[0];
-    const addrDraft=defaultAddr||{name:u.name,mobile:u.mobile,street:'',city:u.location||'',state:'',pincode:''};
+    const addrDraft=defaultAddr?{...defaultAddr,street:streetText(defaultAddr)}:{name:u.name,mobile:u.mobile,street:'',city:u.location||'',state:'',pincode:''};
     accountBody.innerHTML=`${notice}<h3 class="commerce-welcome">Hello, ${esc(u.name)}</h3><dl class="account-details"><dt>Email</dt><dd>${esc(u.email)}</dd><dt>Mobile</dt><dd>${esc(u.mobile)}</dd><dt>Location</dt><dd>${esc(u.location||defaultAddr?.city||'')}</dd></dl>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3>Default delivery address</h3><button type="button" class="commerce-link" data-toggle-profile-address>${showProfileAddressForm?'Cancel':defaultAddr?'Change address':'Add address'}</button></div>
     ${showProfileAddressForm?`<form id="profile-address-form"><div class="commerce-form-grid">${input('name','Recipient name',`maxlength="80" value="${esc(addrDraft.name)}"`)}${input('mobile','Mobile number',`type="tel" pattern="[6-9][0-9]{9}" maxlength="10" value="${esc(addrDraft.mobile)}"`)}</div>${input('street','House / flat, street and area',`maxlength="200" value="${esc(addrDraft.street)}"`)}<div class="commerce-form-grid">${input('city','City',`maxlength="80" value="${esc(addrDraft.city)}"`)}${input('state','State',`maxlength="80" value="${esc(addrDraft.state)}"`)}</div>${input('pincode','PIN code',`pattern="[1-9][0-9]{5}" maxlength="6" value="${esc(addrDraft.pincode)}"`)}<button type="submit" class="commerce-primary">Save default address</button></form>`:
@@ -515,7 +520,7 @@ setInterval(()=>{
     if(view){authMode=view.dataset.authView;renderAuth()}
     if(modeBtn){authMode='signin';loginMode=modeBtn.dataset.loginMode;renderAuth()}
     if(event.target.closest('[data-toggle-profile-address]')){showProfileAddressForm=!showProfileAddressForm;renderProfile()}
-    if(event.target.closest('[data-signout]')){sessionStorage.removeItem(sessionKey);session=null;address=null;pendingCheckout=false;authMode='signin';showProfileAddressForm=false;renderAuth()}
+    if(event.target.closest('[data-signout]')){sessionStorage.removeItem(sessionKey);session=null;address=null;pendingCheckout=false;authMode='signin';showProfileAddressForm=false;renderAuth();renderAddressPage()}
     const order=event.target.closest('[data-view-order]');if(order){const found=db.orders.find(o=>o.id===order.dataset.viewOrder&&(o.userId===user()?.id));if(found){placedOrder=found;renderConfirmation();openDialog(checkout)}}
   });
   account.addEventListener('submit',async event=>{
@@ -567,14 +572,15 @@ setInterval(()=>{
 
   const paymentName=value=>({upi:'UPI',card:'Credit / debit card',cod:'Cash on delivery'}[value]||'UPI');
   const icon=(kind)=>kind==='card'?'<svg viewBox="0 0 36 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M1 8h34M6 18h7" stroke="currentColor" stroke-width="2"/></svg>':kind==='upi'?'<svg viewBox="0 0 36 26" aria-hidden="true"><path d="m15 3 10 10-15 10z" fill="#000"/><path d="m23 3 10 10-15 10z" fill="#737373"/></svg>':'<svg viewBox="0 0 36 26" fill="none" aria-hidden="true"><rect x="1" y="3" width="34" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 8h10m-10 4h10m-10-4c9 0 9 8 0 8l8 5" stroke="currentColor" stroke-width="1.5"/></svg>';
-  const addressText=a=>`<strong>${esc(a.name)}</strong><span>${esc(a.street)}, ${esc(a.city)}, ${esc(a.state)} ${esc(a.pincode)}</span><span>Mobile: ${esc(a.mobile)}</span>`;
+  const streetText=a=>[a.house,a.street,a.area].filter(Boolean).join(', ');
+  const addressText=a=>`<strong>${esc(a.name)}</strong><span>${esc(streetText(a))}, ${esc(a.city)}, ${esc(a.state)} ${esc(a.pincode)}</span><span>Mobile: ${esc(a.mobile)}</span>`;
   const activeItems=()=>mode==='buynow'&&buyNowItem?[buyNowItem]:window.ulkaBag.getItems();
   const activeTotal=()=>activeItems().reduce((sum,item)=>sum+item.price*item.qty,0);
 
   function whatsappOrderUrl(order){
     const targetPhone=mobile(order.customerMobile||order.address?.mobile||'');
     const itemLines=order.items.map(i=>`- ${i.name} (${i.size} ml) x ${i.qty} = ${money(i.price*i.qty)}`).join('\n');
-    const addr=order.address?.street?`${order.address.street}, ${order.address.city}, ${order.address.state} ${order.address.pincode}`:'Express delivery';
+    const addr=order.address?.street?`${streetText(order.address)}, ${order.address.city}, ${order.address.state} ${order.address.pincode}`:'Express delivery';
     const text=[
       `Hello ${order.address?.name||'Customer'}, thank you for ordering from ULKA Beyond Fashion!`,
       `Order ID: ${order.id}`,
@@ -619,12 +625,77 @@ setInterval(()=>{
   function startCheckout(){
     mode='bag';buyNowItem=null;
     if(!activeItems().length)return;
-    if(!user()){pendingCheckout=true;authMode='signin';renderAuth();openDialog(account);return}
-    const u=user();
-    placedOrder=null;address=u?.addresses?.[0]?{...u.addresses[0]}:null;
-    showAddressEdit=!address;payment='upi';step='address';
-    renderCheckout();openDialog(checkout);
+    placedOrder=null;payment='upi';step='address';
+    address=address||(user()?.addresses?.[0]?{...user().addresses[0]}:null);
+    if(window.ulkaRouter.current()?.page==='address')renderAddressPage();else window.ulkaRouter.navigate('/checkout/address');
   }
+
+  let postalRequest=null,postalRevision=0;
+  function cancelPostalLookup(){postalRevision++;postalRequest?.abort();postalRequest=null;}
+  function renderAddressPage(){
+    cancelPostalLookup();
+    const host=document.getElementById('address-page-content');if(!host)return;
+    mode='bag';buyNowItem=null;step='address';
+    if(!activeItems().length){host.innerHTML='<div class="address-empty"><h2>Your bag is waiting.</h2><p>Choose a fragrance before adding delivery details.</p><a class="commerce-primary" href="/collections">Explore the collection</a></div>';return}
+    const u=user(),a=address||u?.addresses?.[0]||{},saved=u?.addresses||[];
+    host.innerHTML=`<div class="address-layout"><div class="address-main"><h2>Delivery address</h2>
+      ${!u?'<p class="address-signin">Already have an account? <button type="button" data-address-signin>Sign in for saved addresses</button></p>':''}
+      <label class="commerce-field address-saved">Saved addresses<select id="page-saved-address"><option value="new">Enter a new address</option>${saved.map((entry,i)=>`<option value="${i}"${a.pincode===entry.pincode&&streetText(a)===streetText(entry)?' selected':''}>${esc(entry.name)} · ${esc(streetText(entry))}, ${esc(entry.city)}${i===0?' · Default':''}</option>`).join('')}</select></label>
+      <form id="address-page-form"><div class="address-fields">
+        ${input('name','Recipient name',`autocomplete="shipping name" maxlength="80" value="${esc(a.name||u?.name||'')}"`)}
+        ${input('mobile','Mobile number',`type="tel" inputmode="tel" autocomplete="shipping tel-national" pattern="[6-9][0-9]{9}" maxlength="10" value="${esc(a.mobile||u?.mobile||'')}"`)}
+        ${input('state','State',`autocomplete="shipping address-level1" maxlength="80" value="${esc(a.state)}"`)}
+        ${input('city','City / town',`autocomplete="shipping address-level2" maxlength="80" value="${esc(a.city)}"`)}
+        ${input('pincode','PIN code',`inputmode="numeric" autocomplete="shipping postal-code" pattern="[1-9][0-9]{5}" maxlength="6" aria-describedby="postal-status" value="${esc(a.pincode)}"`)}
+        <p id="postal-status" class="postal-status" role="status" aria-live="polite">Enter your PIN to fill state and city. You can edit both.</p>
+        ${input('house','Flat / house',`autocomplete="shipping address-line1" maxlength="100" value="${esc(a.house||(!a.area?a.street:''))}"`)}
+        ${input('street','Street',`autocomplete="shipping address-line2" maxlength="120" value="${esc(a.house?a.street:'')}"`)}
+        ${input('area','Area / locality',`autocomplete="shipping address-line3" maxlength="100" value="${esc(a.area)}"`)}
+      </div><label class="commerce-checkbox"><input type="checkbox" name="saveAddress" checked> Save as my default address on this device</label>
+      ${failure}<button class="commerce-primary address-continue" type="submit">Continue to payment <span aria-hidden="true">→</span></button>
+      <p class="address-privacy">${u?'Addresses are saved in this browser.':'Sign in to save this address. You can fill it in first.'}</p></form></div>
+      <aside class="address-summary" aria-label="Order summary"><h2>Your selection</h2>${orderItems(activeItems())}<dl class="order-totals"><dt>Subtotal</dt><dd>${money(activeTotal())}</dd><dt>Delivery</dt><dd>Complimentary</dd><dt>Total</dt><dd>${money(activeTotal())}</dd></dl><p>50 ml · Extrait de Parfum</p><a href="/cart">Edit your bag</a></aside></div>`;
+  }
+  window.ulkaRenderAddressPage=renderAddressPage;
+  window.addEventListener('ulka:route',cancelPostalLookup);
+  document.addEventListener('input',async event=>{
+    const field=event.target;if(field.name!=='pincode'||!field.closest('#address-page-form'))return;
+    cancelPostalLookup();const revision=postalRevision,form=field.form,status=form.querySelector('#postal-status')||document.getElementById('postal-status');
+    const pin=field.value.trim();
+    if(!/^[1-9]\d{5}$/.test(pin)){status.textContent='Enter a six-digit PIN to fill state and city.';return}
+    postalRequest=new AbortController();const controller=postalRequest;
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    const oldState=form.elements.state.value,oldCity=form.elements.city.value;
+    status.textContent='Finding your delivery location…';
+    try{
+      const response=await fetch('https://api.postalpincode.in/pincode/'+pin,{signal:controller.signal});
+      if(!response.ok)throw Error('lookup');
+      const data=await response.json(),result=data?.[0],offices=result?.PostOffice;
+      if(result?.Status!=='Success'||!Array.isArray(offices)||!offices.length)throw Error('not-found');
+      const office=offices.find(o=>o.BranchType==='Head Post Office')||offices[0];
+      if(revision!==postalRevision||!form.isConnected||field.value.trim()!==pin)return;
+      const city=office.Block&&!/^(NA|N\/A)$/i.test(office.Block)?office.Block:office.District;
+      if(typeof office.State!=='string'||typeof city!=='string')throw Error('lookup');
+      if(form.elements.state.value===oldState)form.elements.state.value=office.State;
+      if(form.elements.city.value===oldCity)form.elements.city.value=city;
+      status.textContent='Location found. Check your city / town and edit if needed.';
+    }catch(e){if(revision===postalRevision&&form.isConnected)status.textContent='Location could not be found. Please enter state and city manually.'}
+    finally{clearTimeout(timeout);if(revision===postalRevision)postalRequest=null}
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.id!=='page-saved-address')return;
+    cancelPostalLookup();const saved=user()?.addresses?.[Number(event.target.value)],form=document.getElementById('address-page-form');
+    for(const name of ['name','mobile','state','city','pincode','house','street','area'])form.elements[name].value=saved?.[name]||(['name','mobile'].includes(name)?user()?.[name]||'':'');
+    if(saved&&!saved.house){form.elements.house.value=saved.street||'';form.elements.street.value='';}
+    document.getElementById('postal-status').textContent='Enter your PIN to fill state and city. You can edit both.';
+  });
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('[data-address-signin]'))return;
+    const form=document.getElementById('address-page-form');
+    const draft=Object.fromEntries(['name','mobile','house','street','area','city','state','pincode'].map(name=>[name,form.elements[name].value.trim()]));
+    if(Object.values(draft).some(Boolean))address=draft;
+    pendingCheckout=true;authMode='signin';renderAuth();openDialog(account);
+  });
 
   function renderCheckout(){
     const list=activeItems();
@@ -703,7 +774,7 @@ setInterval(()=>{
     }catch(e){error(checkoutBody,e.message)}finally{placing=false}
   }
 
-  checkout.addEventListener('submit',event=>{
+  function checkoutSubmit(event){
     event.preventDefault();const form=event.target;if(!form.reportValidity())return;
     try{
       const data=Object.fromEntries(new FormData(form));
@@ -728,20 +799,24 @@ setInterval(()=>{
         }
         step='payment';renderCheckout();checkout.scrollTop=0;return;
       }
-      if(form.id==='delivery-form'){
-        const next=Object.fromEntries(['name','mobile','street','city','state','pincode'].map(k=>[k,data[k].trim()]));
+      if(form.id==='delivery-form'||form.id==='address-page-form'){
+        const pageForm=form.id==='address-page-form';
+        const next=Object.fromEntries((pageForm?['name','mobile','house','street','area','city','state','pincode']:['name','mobile','street','city','state','pincode']).map(k=>[k,String(data[k]||'').trim()]));
         if(Object.values(next).some(v=>!v))throw Error('Complete every address field.');
         if(!/^[6-9]\d{9}$/.test(mobile(next.mobile))||!/^[1-9]\d{5}$/.test(next.pincode))throw Error('Check the mobile number and PIN code.');
         next.mobile=mobile(next.mobile);
-        if(data.saveAddress){const u=user();if(!u)throw Error('Please sign in again.');const addresses=[next,...(u.addresses||[]).filter(a=>!(a.street===next.street&&a.pincode===next.pincode))].slice(0,5);save({...db,users:db.users.map(p=>p.id===u.id?{...p,addresses}:p)})}
+        if(!user()){address=next;pendingCheckout=true;authMode='signin';renderAuth();openDialog(account);return}
+        if(data.saveAddress){const u=user();const addresses=[next,...(u.addresses||[]).filter(a=>!(streetText(a)===streetText(next)&&a.pincode===next.pincode))].slice(0,5);save({...db,users:db.users.map(p=>p.id===u.id?{...p,addresses}:p)})}
         address=next;showAddressEdit=false;step='payment';
       }else if(form.id==='payment-form'){
         if(!['upi','card','cod'].includes(data.payment))throw Error('Choose a payment method.');
         payment=data.payment;step='review';
       }
-      renderCheckout();checkout.scrollTop=0;
-    }catch(e){error(checkoutBody,e.message)}
-  });
+      renderCheckout();openDialog(checkout);checkout.scrollTop=0;
+    }catch(e){error(event.target.closest('#address-page-content')||checkoutBody,e.message)}
+  }
+  checkout.addEventListener('submit',checkoutSubmit);
+  document.addEventListener('submit',event=>{if(event.target.id==='address-page-form')checkoutSubmit(event)});
 
   checkout.addEventListener('change',event=>{
     if(event.target.name==='payment'){payment=event.target.value;checkoutBody.querySelector('.payment-explanation').textContent=paymentExplanation()}
@@ -755,6 +830,7 @@ setInterval(()=>{
     if(event.target.closest('#use-default-address')){step='payment';renderCheckout();checkout.scrollTop=0;return}
     if(event.target.closest('[data-toggle-checkout-address]')){showAddressEdit=!showAddressEdit;renderCheckout();return}
     const back=event.target.closest('[data-checkout-back]');
+    if(back&&back.dataset.checkoutBack==='address'&&mode==='bag'){checkout.close();window.ulkaRouter.navigate('/checkout/address');renderAddressPage();return}
     if(back){step=back.dataset.checkoutBack;showAddressEdit=step==='address'&&!user()?.addresses?.length;renderCheckout();checkout.scrollTop=0;return}
     if(event.target.closest('[data-show-orders]')){renderProfile();openDialog(account);return}
     if(event.target.closest('#place-demo-order'))commitOrder();
@@ -833,6 +909,7 @@ setInterval(()=>{
     const hasItems=bagItems.length>0;document.getElementById('checkout-start').disabled=!hasItems;
     try{localStorage.setItem(bagKey,JSON.stringify(bagItems.map(({id,size,qty})=>({id,size,qty}))))}catch{}
     if(checkout.open&&mode==='bag'&&!placedOrder)renderCheckout();
+    if(document.getElementById('address-page-content')&&!placedOrder)renderAddressPage();
   });
   window.ulkaBag.restore(read(localStorage,bagKey,[]));
 })();
@@ -891,7 +968,7 @@ setInterval(()=>{
 })();
 
 </script><script data-ulka-router>
-window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title":"ULKA — Beyond Fashion"},{"path":"/about","page":"about","label":"About","icon":"about","title":"About — ULKA"},{"path":"/collections","page":"collections","label":"Collections","icon":"collections","title":"Collections — ULKA"},{"path":"/unisex","page":"unisex","label":"Unisex","icon":"unisex","title":"Unisex Perfumes — ULKA","category":"Unisex"},{"path":"/wishlist","page":"wishlist","label":"Wishlist","icon":"collections","title":"Wishlist — ULKA","navigation":false},{"path":"/cart","page":"cart","label":"Cart","icon":"collections","title":"Your bag — ULKA","navigation":false}];
+window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title":"ULKA — Beyond Fashion"},{"path":"/about","page":"about","label":"About","icon":"about","title":"About — ULKA"},{"path":"/collections","page":"collections","label":"Collections","icon":"collections","title":"Collections — ULKA"},{"path":"/unisex","page":"unisex","label":"Unisex","icon":"unisex","title":"Unisex Perfumes — ULKA","category":"Unisex"},{"path":"/wishlist","page":"wishlist","label":"Wishlist","icon":"collections","title":"Wishlist — ULKA","navigation":false},{"path":"/cart","page":"cart","label":"Cart","icon":"collections","title":"Your bag — ULKA","navigation":false},{"path":"/checkout/address","page":"address","icon":"collections","label":"Delivery address","title":"Delivery address — ULKA","navigation":false}];
 // History routing mounts one page fragment; shared store/dialogs/query tab stay alive.
 (() => {
   window.ulkaRouter?.dispose();
@@ -962,6 +1039,8 @@ window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title
       window.ulkaRenderProductPage?.(currentRoute.productSlug);
     }else if(currentRoute.page==='wishlist'){
       window.ulkaRenderWishlist?.();
+    }else if(currentRoute.page==='address'){
+      window.ulkaRenderAddressPage?.();
     }else if(currentRoute.page==='cart'){
       window.ulkaRenderCartPage?.();
     }else{
@@ -1019,11 +1098,23 @@ window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title
     if(results)results.innerHTML=matches.length?matches.map(p=>`<a href="${href('/product/'+p.slug)}"><span>${p.name}<small>${p.notes||p.description}</small></span><span>${money(p.price)} <s class="price-original">${money(p.originalPrice)}</s></span></a>`).join(''):'<p>No matching fragrances. Try Nude Vanilla, Oeno Water, or Candy Boo.</p>';
   }
   if(input)listen(input,'input',search);
-  const searchBtn=document.getElementById('search');if(searchBtn)searchBtn.onclick=()=>{search();document.getElementById('search-dialog').showModal();input?.focus()};
+  const searchBtn=document.getElementById('search'),searchDialog=document.getElementById('search-dialog');let searchReveal;
+  if(searchBtn)searchBtn.onclick=()=>{
+    search();searchReveal?.cancel();
+    const origin=searchBtn.getBoundingClientRect();searchDialog.showModal();
+    const panel=searchDialog.getBoundingClientRect();
+    if(!motion.matches&&searchDialog.animate){
+      const x=origin.left+origin.width/2-panel.left-panel.width/2,y=origin.top+origin.height/2-panel.top-panel.height/2;
+      searchReveal=searchDialog.animate([{opacity:0,transform:'translate('+x+'px,'+y+'px) scale(.12)',clipPath:'inset(45% 0 45% 0)'},{opacity:1,transform:'translate(0,0) scale(1)',clipPath:'inset(0)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+    }
+    input?.focus({preventScroll:true});
+  };
+  listen(searchDialog,'close',()=>{searchReveal?.cancel();searchReveal=null;searchBtn?.focus({preventScroll:true})});
+  listen(motion,'change',()=>searchReveal?.cancel());
   const menuBtn=document.getElementById('menu');if(menuBtn)menuBtn.onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
   listen(document,'click',event=>{if(!event.target.closest('.hero-nav'))closeMenus()});
   listen(window,'keydown',event=>{if(event.key==='Escape'){closeMenus();endTransition()}});
-  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
+  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){searchReveal?.cancel();endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
   window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
   if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   commit(readURL());

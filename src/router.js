@@ -68,6 +68,8 @@
       window.ulkaRenderProductPage?.(currentRoute.productSlug);
     }else if(currentRoute.page==='wishlist'){
       window.ulkaRenderWishlist?.();
+    }else if(currentRoute.page==='address'){
+      window.ulkaRenderAddressPage?.();
     }else if(currentRoute.page==='cart'){
       window.ulkaRenderCartPage?.();
     }else{
@@ -125,11 +127,23 @@
     if(results)results.innerHTML=matches.length?matches.map(p=>`<a href="${href('/product/'+p.slug)}"><span>${p.name}<small>${p.notes||p.description}</small></span><span>${money(p.price)} <s class="price-original">${money(p.originalPrice)}</s></span></a>`).join(''):'<p>No matching fragrances. Try Nude Vanilla, Oeno Water, or Candy Boo.</p>';
   }
   if(input)listen(input,'input',search);
-  const searchBtn=document.getElementById('search');if(searchBtn)searchBtn.onclick=()=>{search();document.getElementById('search-dialog').showModal();input?.focus()};
+  const searchBtn=document.getElementById('search'),searchDialog=document.getElementById('search-dialog');let searchReveal;
+  if(searchBtn)searchBtn.onclick=()=>{
+    search();searchReveal?.cancel();
+    const origin=searchBtn.getBoundingClientRect();searchDialog.showModal();
+    const panel=searchDialog.getBoundingClientRect();
+    if(!motion.matches&&searchDialog.animate){
+      const x=origin.left+origin.width/2-panel.left-panel.width/2,y=origin.top+origin.height/2-panel.top-panel.height/2;
+      searchReveal=searchDialog.animate([{opacity:0,transform:'translate('+x+'px,'+y+'px) scale(.12)',clipPath:'inset(45% 0 45% 0)'},{opacity:1,transform:'translate(0,0) scale(1)',clipPath:'inset(0)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+    }
+    input?.focus({preventScroll:true});
+  };
+  listen(searchDialog,'close',()=>{searchReveal?.cancel();searchReveal=null;searchBtn?.focus({preventScroll:true})});
+  listen(motion,'change',()=>searchReveal?.cancel());
   const menuBtn=document.getElementById('menu');if(menuBtn)menuBtn.onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
   listen(document,'click',event=>{if(!event.target.closest('.hero-nav'))closeMenus()});
   listen(window,'keydown',event=>{if(event.key==='Escape'){closeMenus();endTransition()}});
-  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
+  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){searchReveal?.cancel();endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
   window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
   if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   commit(readURL());

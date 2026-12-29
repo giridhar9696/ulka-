@@ -143,3 +143,32 @@ body:not([data-screen=home]):not(.personal-route) .hero-nav .editorial-wordmark 
 .product-photo img.is-box-photo{mix-blend-mode:multiply!important}
 .route-splash{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:32px;background:#101214;color:#e9e5dc;opacity:1;transition:opacity 170ms ease-out;pointer-events:auto}.route-splash[hidden]{display:none}.route-splash.is-leaving{opacity:0;pointer-events:none}.route-splash p{font:400 clamp(26px,4vw,48px)/1.15 'Cormorant Garamond',Georgia,serif;text-align:center;max-width:25ch;margin:0;text-wrap:balance;letter-spacing:-.02em}
 @media(prefers-reduced-motion:reduce){.route-splash{display:none}.card-photo-controls button{transition:none}}
+.personal-hero--wishlist{background-image:linear-gradient(90deg,#080b0ee6,#080b0e38),url('/campaign/perfume-atmosphere-hero.png');background-position:center 55%}
+.personal-hero--cart{background-image:linear-gradient(90deg,#101010b8,#10101026),url('/campaign/dark-interior.png');background-position:center 45%}
+#search-dialog{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 40px));max-height:min(680px,calc(100dvh - 64px));height:fit-content;padding:40px;border:0;background:#f7f5f0;color:#191917;transform-origin:center;overflow:auto}
+#search-dialog::backdrop{background:#07090bb8;animation:search-backdrop-in .3s ease-out}
+#search-dialog h2{font:400 clamp(32px,5vw,46px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em}
+#search-dialog #fragrance-search{background:transparent;border:0;border-bottom:1px solid #77736b;border-radius:0;padding:14px 0;font:400 17px Manrope,Arial,sans-serif;width:100%;outline-offset:5px}
+#search-dialog #search-results>a{padding:22px 0;border-bottom:1px solid #d9d6ce;gap:20px}
+#search-dialog #search-results small{color:#625f58}
+@keyframes search-backdrop-in{from{background:#07090b00}to{background:#07090bb8}}
+main[data-page="address"]{padding-top:0!important}
+.address-page{background:#f7f5f0;color:#191917;min-height:80vh;padding:50px max(5vw,24px) 100px}
+.address-page a{color:inherit}.address-back{font-size:12px;text-underline-offset:5px}
+.address-heading{margin:42px 0 56px}.address-heading h1{font:400 clamp(42px,5.4vw,72px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.03em;margin:0 0 18px}.address-heading p{color:#625f58;font-size:14px}
+.address-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:clamp(40px,8vw,125px);max-width:1200px;margin:auto}
+.address-main h2,.address-summary h2,.address-empty h2{font:400 32px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 26px}
+.address-saved{margin-bottom:32px!important}.address-page .commerce-field{display:flex;flex-direction:column;gap:10px;margin:0;font:400 12px/1.5 Manrope,Arial,sans-serif;color:#36342f}
+.address-page .commerce-field input,.address-page .commerce-field select{width:100%;min-width:0;min-height:52px;border:1px solid #aaa69c;background:transparent;padding:13px 14px;border-radius:0;color:#191917;font:400 15px/1.5 Manrope,Arial,sans-serif}
+.address-page input:focus-visible,.address-page select:focus-visible{outline:2px solid #353831;outline-offset:3px}
+.address-fields{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}.address-fields>.commerce-field:last-child{grid-column:1/-1}
+.postal-status{font-size:12px;line-height:1.7;color:#625f58;align-self:center;margin:20px 0 0}
+.address-page .commerce-checkbox{margin:30px 0 14px;align-items:center;font-size:12px;color:#48453f;line-height:1.6}.address-page .commerce-checkbox input{accent-color:#191917;width:16px;height:16px;flex-shrink:0}
+.address-continue{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;padding:18px 22px!important;transition:background .2s,transform .2s}
+.address-continue:hover{background:#363833}.address-continue:active{transform:translateY(1px)}
+.address-privacy{font-size:11px;color:#625f58;margin:15px 0 0;line-height:1.6}
+.address-signin{font-size:12px;color:#625f58;line-height:1.8;margin-bottom:25px}.address-signin button{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0;color:#191917;font:inherit;cursor:pointer}
+.address-summary{align-self:start;position:sticky;top:40px;padding:30px 0;border-top:1px solid #b9b5ac;border-bottom:1px solid #b9b5ac}.address-summary .order-items{padding:0}.address-summary .order-item{border:0;padding:14px 0}.address-summary>p{font-size:11px;color:#625f58;margin:26px 0 18px}.address-summary>a{font-size:12px;text-underline-offset:5px}.address-summary .order-totals{font-size:13px;margin-top:26px}.address-empty{padding:30px 0}.address-empty .commerce-primary{display:inline-block;margin-top:20px}
+@media(max-width:800px){.address-page{padding:32px 24px 60px}.address-heading{margin:32px 0 40px}.address-layout{grid-template-columns:1fr;gap:45px;max-width:620px}.address-summary{position:static}.address-fields{gap:24px 18px}}
+@media(max-width:480px){.address-fields{grid-template-columns:1fr}.address-fields>.commerce-field:last-child{grid-column:auto}.postal-status{margin:-14px 0 0}.address-page{padding-inline:20px}#search-dialog{padding:26px;width:calc(100vw - 28px)}#search-dialog #search-results>a{gap:12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#search-dialog::backdrop{animation:none}.address-continue{transition:none}}

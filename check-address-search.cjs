@@ -1,0 +1,50 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {JSDOM,VirtualConsole}=require('jsdom');
+const source=fs.readFileSync('index.html','utf8');
+const tick=()=>new Promise(r=>setTimeout(r,0));
+function load({signed=true,reduced=false,path='/cart'}={}){
+ const errors=[],requests=[],animations=[];const console=new VirtualConsole();console.on('jsdomError',e=>errors.push(e.message));
+ const dom=new JSDOM(source,{url:'https://ulka.test'+path,runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:console,beforeParse(w){
+  w.matchMedia=()=>({matches:reduced,addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};w.HTMLMediaElement.prototype.pause=function(){};
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
+  w.Element.prototype.animate=function(frames,options){const item={frames,options,cancelled:false,cancel(){this.cancelled=true}};animations.push(item);return item};
+  Object.defineProperty(w.crypto,'subtle',{value:require('node:crypto').webcrypto.subtle});
+  w.fetch=(url,options)=>new Promise(resolve=>requests.push({url,signal:options.signal,resolve:data=>resolve({ok:true,json:async()=>data})}));
+  w.localStorage.setItem('ulka.demo.bag.v1',JSON.stringify([{id:1,size:50,qty:2}]));
+  if(signed)w.sessionStorage.setItem('ulka.demo.session.v1',JSON.stringify('ulka-public-demo-v1'));
+ }});
+ return{dom,w:dom.window,d:dom.window.document,errors,requests,animations};
+}
+(async()=>{
+ let {dom,w,d,errors,requests,animations}=load();
+ d.querySelector('[data-cart-checkout]').click();assert.equal(w.location.pathname,'/checkout/address');assert(!d.querySelector('#checkout-dialog').open);
+ let form=d.querySelector('#address-page-form');assert(form);
+ assert.deepEqual([...form.querySelectorAll('.address-fields input')].map(i=>i.name),['name','mobile','state','city','pincode','house','street','area']);
+ assert.equal(form.elements.house.value,'101 Beach Road','Legacy combined address migrates intact');
+ d.querySelector('#page-saved-address').value='new';d.querySelector('#page-saved-address').dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.equal(form.elements.house.value,'');assert.equal(form.elements.name.value,'ULKA Demo');
+ const pin=value=>{form.elements.pincode.value=value;form.elements.pincode.dispatchEvent(new w.Event('input',{bubbles:true}))};
+ const result=(state,city)=>[{Status:'Success',PostOffice:[{State:state,Block:city,District:'District'}]}];
+ pin('52410');assert.equal(requests.length,0);pin('524101');pin('600001');assert(requests[0].signal.aborted);
+ requests[1].resolve(result('Tamil Nadu','Chennai'));await tick();requests[0].resolve(result('Andhra Pradesh','Gudur'));await tick();
+ assert.equal(form.elements.city.value,'Chennai','Old PIN must not overwrite latest location');assert.equal(form.elements.state.value,'Tamil Nadu');
+ pin('110001');form.elements.city.value='My town';requests[2].resolve(result('Delhi','Central Delhi'));await tick();assert.equal(form.elements.city.value,'My town','Preserve manual edits during lookup');
+ pin('999999');requests[3].resolve([{Status:'Error',PostOffice:null}]);await tick();assert.match(d.querySelector('#postal-status').textContent,/manually/);
+ Object.entries({name:'Test Recipient',mobile:'9876543210',state:'Andhra Pradesh',city:'Gudur',pincode:'524101',house:'12',street:'Station Road',area:'East'}).forEach(([k,v])=>form.elements[k].value=v);
+ form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert(d.querySelector('#checkout-dialog').open);assert(d.querySelector('#payment-form'));
+ let saved=JSON.parse(w.localStorage.getItem('ulka.demo.commerce.v1')).users[0].addresses[0];assert.equal(saved.house,'12');assert.equal(saved.area,'East');assert.equal(w.ulkaBag.getItems()[0].qty,2);
+ d.querySelector('#payment-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(d.querySelector('.review-block').textContent,/12, Station Road, East/);
+ d.querySelector('[data-checkout-back="address"]').click();assert(!d.querySelector('#checkout-dialog').open);assert.equal(d.querySelector('#address-page-form').elements.house.value,'12');
+ d.querySelector('#search').click();assert(d.querySelector('#search-dialog').open);assert.equal(d.activeElement.id,'fragrance-search');assert.equal(animations.at(-1).options.duration,420);assert.match(animations.at(-1).frames[0].transform,/translate/);
+ d.querySelector('#fragrance-search').value='Oeno';d.querySelector('#fragrance-search').dispatchEvent(new w.Event('input'));assert.equal(d.querySelectorAll('#search-results>a').length,1);
+ d.querySelector('#search-dialog').close();assert(animations.at(-1).cancelled);assert.equal(d.activeElement.id,'search');
+ form=d.querySelector('#address-page-form');pin('524101');const pending=requests.at(-1);w.ulkaRouter.navigate('/cart');assert(pending.signal.aborted);pending.resolve(result('Other','Other'));await tick();assert(!d.querySelector('#address-page-form'));
+ assert.equal(errors.length,0,errors.join('\n'));dom.window.close();
+ ({dom,w,d,errors,animations}=load({signed:false,reduced:true,path:'/checkout/address'}));assert(d.querySelector('#address-page-form'));d.querySelector('#search').click();assert.equal(animations.length,0);d.querySelector('#search-dialog').close();
+ d.querySelector('#address-page-form').elements.name.value='Guest Draft';d.querySelector('[data-address-signin]').click();assert(d.querySelector('#account-dialog').open);
+ const login=d.querySelector('#account-form');login.elements.identifier.value='demo@ulka.test';login.elements.password.value='UlkaDemo123!';login.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+ for(let i=0;i<80&&d.querySelector('#account-dialog').open;i++)await new Promise(r=>setTimeout(r,20));
+ assert(!d.querySelector('#account-dialog').open);assert.equal(d.querySelector('#address-page-form').elements.name.value,'Guest Draft','Sign-in preserves the address draft');
+ w.ulkaBag.clear();assert(d.querySelector('.address-empty'));assert(!d.querySelector('#address-page-form'));assert.equal(errors.length,0,errors.join('\n'));dom.window.close();
+ assert(fs.existsSync('dist/checkout/address/index.html'));console.log('Passed: dedicated address route, legacy/saved addresses, field order, PIN races/manual fallback, payment, quantities, empty/guest states and centered search motion/reduced motion.');
+})().catch(e=>{console.error(e);process.exitCode=1});
