@@ -2692,7 +2692,7 @@ function MoreMenu({ items, view, onGo, onClose, triggerRef }: { items: TabId[]; 
               >
                 <p.icon size={18} aria-hidden="true" className={on ? "" : "cb-muted"} />
                 {p.label}
-                
+
               </button>
             </li>
           );
@@ -2772,7 +2772,7 @@ function MoreSheet({ view, onGo, onClose, triggerRef }: { view: View; onGo: (v: 
                     >
                       <p.icon size={sub ? 16 : 18} aria-hidden="true" className={on ? "" : "cb-muted"} />
                       {p.label}
-                      
+
                     </button>
                   </li>
                 );
@@ -3058,7 +3058,7 @@ export default function CorbelDashboard({
             <div className="flex items-center gap-2.5 justify-self-end">
               <div className="flex px-1 max-xl:hidden" aria-label="Sample owner profile" role="img">
                 {team.slice(0, 1).map((m, i) => <span key={m.initials} className="relative -ml-1.5 first:ml-0" style={{ zIndex: 4 - i }}><Avatar m={m} size={28} ring /></span>)}
-                
+
               </div>
               {me && <span className="grid h-11 w-11 place-items-center rounded-full bg-[var(--cb-glass-2)] p-0.5 shadow-[inset_0_0_0_1px_var(--cb-rim)]" title={me.name}><Avatar m={me} size={38} /><span className="sr-only">Preview profile: {me.name}</span></span>}
             </div>
