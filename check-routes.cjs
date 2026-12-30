@@ -20,7 +20,7 @@ async function load(route,reduced=false){
  }});
  open.add(dom);
  const built=fs.readFileSync('dist/index.html','utf8');const entry=built.match(/<script[^>]+src="(\/assets\/[^\"]+\.js)"/)[1];
- const code=fs.readFileSync('dist'+entry,'utf8');dom.window.eval('(function(){"use strict";\n'+code+'\n})();');
+ const code=fs.readFileSync('dist'+entry,'utf8').replace(/export\{[^}]*\};?\s*$/,'');dom.window.eval('(function(){"use strict";\n'+code+'\n})();');
  for(let attempt=0;attempt<60&&!dom.window.document.querySelector('header .editorial-nav');attempt++)await tick();
  assert(dom.window.document.querySelector('header .editorial-nav'),'React navigation did not mount');
  await tick();assert.deepEqual(errors,[],route+' has script errors');return {dom,w:dom.window,d:dom.window.document,errors};

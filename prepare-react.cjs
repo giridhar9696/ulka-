@@ -9,7 +9,7 @@ source=source.replace('<!--HEAD-->',css+'<script data-ulka-intro-bootstrap>\n'+f
 const catalog=fs.readFileSync('src/shared/catalog.html','utf8');
 const pages=[...routes,{page:'product'}].map(r=>'<template id="page-'+r.page+'">'+fs.readFileSync('src/pages/'+r.page+'.html','utf8').replace('<!--CATALOG-->',()=>catalog)+'</template>').join('');
 source=source.replace('<!--PAGES-->',pages);
-const scripts=['storefront','address-state','demo-commerce','hero-video','router'].map(name=>'<script data-ulka-'+name+'>\n'+(name==='router'?'window.ulkaRoutes='+JSON.stringify(routes)+';\n':'')+fs.readFileSync('src/'+name+'.js','utf8')+'\n</script>').join('');
+const scripts=['storefront','admin-preview','address-state','demo-commerce','hero-video','router'].map(name=>'<script data-ulka-'+name+'>\n'+(name==='router'?'window.ulkaRoutes='+JSON.stringify(routes)+';\n':'')+fs.readFileSync('src/'+name+'.js','utf8')+'\n</script>').join('');
 source=source.replace('<!--SCRIPTS-->',scripts+'<script type="module" src="/src/main.tsx"></script>');
 source=source.replaceAll('hero.jpg','/hero.png').replaceAll('src="watermark-removed-gemini_generated_video_43667efd.mp4"','src="/watermark-removed-gemini_generated_video_43667efd.mp4"');
 fs.writeFileSync('index.html',source);

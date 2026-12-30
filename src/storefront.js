@@ -129,7 +129,7 @@ function productCard(p,index=0){
 function render(filter='All'){
  const target=$('#products');if(!target)return;current=filter;
  const config=window.ulkaPageConfig||{};
- let items=perfumes.filter(p=>!config.category||p.category===config.category).filter(p=>filter==='All'||p.category===filter||p.collection===filter);
+ let items=perfumes.filter(p=>!p.previewHidden).filter(p=>!config.category||p.category===config.category).filter(p=>filter==='All'||p.category===filter||p.collection===filter);
  const title=$('#collection-title');
  if(title){
   title.textContent=config.featured?'The Unisex Collection':config.category?'Unisex Extrait de Parfum':filter==='All'?'The Unisex Collection':filter+' fragrances';

@@ -1,5 +1,15 @@
 # ULKA approved redesign
 
+## Corbel-style admin preview
+
+Local preview: http://127.0.0.1:5174/admin — also reachable through **Admin console** in the footer.
+
+The supplied Corbel component now drives the admin theme and motion: rounded monochrome surfaces, floating dock, pill tabs, light/dark themes, animated charts/counters and eased view/order-sheet transitions. Its attribution remains in `components/ui/corbel-sales-dashboard.tsx`; existing Framer Motion and Lucide packages are reused. The admin component loads lazily and its styles are isolated from the public storefront.
+
+Working preview panels include sample orders/customers, product price and inventory drafts, announcement drafts, coupon drafts, shipment preparation, support/review statuses and CSV reports. Local storage retains drafts, simulated order status history and theme choice. Announcement and catalogue overrides require an explicit local-preview action and can be restored. Shipment booking and payment connections remain disabled. No shared database or owner authentication is represented as complete.
+
+Production build and TypeScript pass, along with new admin override/restore and existing route, address/search, personal-page, storefront and WhatsApp checks. Browser verification covered desktop and 390px layouts, light/dark themes, order details, saved drafts and local storefront apply/restore. Final order-sheet check has no console errors/warnings. Physical hardware and the full legacy aggregate suite were not retested; Vite still warns about large chunks. The owner subsequently authorized this preview for GitHub and Vercel production release at https://ulka-zeta.vercel.app/admin. Deployment status and the exact release commit are verified separately in the release record. See `ADMIN_DASHBOARD_BRIEF.md` for implemented scope and the future production plan.
+
 Preview: http://127.0.0.1:5173/
 
 Implemented after the user's “Bingo”: dark architectural still-image hero, centered silver turtle medallion with unrestricted pointer rotation and keyboard controls, uppercase regular-weight wordmark, left text navigation, and right search/wishlist/cart. The later approved refinement reduces the coin another 20%, to approximately 23% of the hero height. The coin is a procedural reference-based recreation with raised shell divisions, outline, head/eye, legs, rivets, lower curve, double rim, textured metal, edge and plain reverse; it is not a scan or an exact reproduction of the source sculpture.
