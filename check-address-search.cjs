@@ -19,10 +19,15 @@ function load({signed=true,reduced=false,path='/cart'}={}){
  let {dom,w,d,errors,requests,animations}=load();
  d.querySelector('[data-cart-checkout]').click();assert.equal(w.location.pathname,'/checkout/address');assert(!d.querySelector('#checkout-dialog').open);
  let form=d.querySelector('#address-page-form');assert(form);
- assert.deepEqual([...form.querySelectorAll('.address-fields input')].map(i=>i.name),['name','mobile','state','city','pincode','house','street','area']);
+ assert.deepEqual([...form.querySelectorAll('.address-fields input')].map(i=>i.name),['name','mobile','state','pincode','city','house','street','area']);
  assert.equal(form.elements.house.value,'101 Beach Road','Legacy combined address migrates intact');
  d.querySelector('#page-saved-address').value='new';d.querySelector('#page-saved-address').dispatchEvent(new w.Event('change',{bubbles:true}));
  assert.equal(form.elements.house.value,'');assert.equal(form.elements.name.value,'ULKA Demo');
+ form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert(!form.querySelector('.address-alert').hidden);assert.match(form.querySelector('.address-alert p').textContent,/state/);
+ form.elements.state.focus();assert.equal(d.querySelectorAll('#state-options [role=option]').length,36,'All states available before typing');form.elements.state.value='And';form.elements.state.dispatchEvent(new w.Event('input',{bubbles:true}));assert(!d.querySelector('#state-options'));
+ await new Promise(r=>setTimeout(r,330));assert.equal(d.querySelectorAll('#state-options [role=option]').length,2);
+ form.elements.state.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));form.elements.state.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));form.elements.state.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));assert.equal(form.elements.state.value,'Andhra Pradesh');assert(!d.querySelector('#state-options'));
+ d.querySelector('.primary-menu-toggle').click();assert(d.querySelector('#primary-menu').open);assert.equal(d.querySelector('.primary-menu-toggle').getAttribute('aria-expanded'),'true');d.querySelector('#primary-menu').close();
  const pin=value=>{form.elements.pincode.value=value;form.elements.pincode.dispatchEvent(new w.Event('input',{bubbles:true}))};
  const result=(state,city)=>[{Status:'Success',PostOffice:[{State:state,Block:city,District:'District'}]}];
  pin('52410');assert.equal(requests.length,0);pin('524101');pin('600001');assert(requests[0].signal.aborted);

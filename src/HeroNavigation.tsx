@@ -1,1 +1,1 @@
-export function HeroNavigation(){return <nav className="editorial-nav" aria-label="Main navigation"><a href="/collections">Shop</a><a href="/about">About</a><a href="/collections">Collections</a></nav>;}
+export function HeroNavigation(){return <nav className="editorial-nav" aria-label="Main navigation"><button type="button" className="primary-menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="primary-menu" aria-expanded="false"><span/><span/></button></nav>;}

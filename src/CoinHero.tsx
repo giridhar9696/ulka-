@@ -43,7 +43,7 @@ export function CoinHero({compact=false}:{compact?:boolean}){
   let dragging=false,px=0,py=0,lastFrame=0;
   const dragTarget=coin.quaternion.clone();
   const cancelInteraction=()=>{idle.pause();returning.cancel();positionReturn?.kill();dragFinish?.kill();};
-  const returnHome=()=>{returning.schedule();positionReturn?.kill();positionReturn=gsap.to(coin.position,{x:0,y:0,z:0,delay:2,duration:motion.matches?0:1.15,ease:'power2.inOut'});};
+  const returnHome=()=>{returning.schedule();positionReturn?.kill();positionReturn=gsap.to(coin.position,{x:0,y:0,z:0,delay:motion.matches?0:.85,duration:motion.matches?0:1.15,ease:'power2.inOut'});};
   const down=(e:PointerEvent)=>{if(dragging||!e.isPrimary||e.button!==0)return;cancelInteraction();dragTarget.copy(coin.quaternion);dragging=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('dragging');};
   const move=(e:PointerEvent)=>{if(!dragging)return;const q=new THREE.Quaternion().setFromEuler(new THREE.Euler((e.clientY-py)*.009,(e.clientX-px)*.009,0));dragTarget.premultiply(q);px=e.clientX;py=e.clientY;};
   const up=()=>{if(!dragging)return;dragging=false;el.classList.remove('dragging');const from=coin.quaternion.clone(),to=dragTarget.clone(),progress={value:0};dragFinish=gsap.to(progress,{value:1,duration:motion.matches?0:.18,ease:'power2.out',onUpdate:()=>coin.quaternion.slerpQuaternions(from,to,progress.value)});returnHome();};
@@ -64,5 +64,5 @@ export function CoinHero({compact=false}:{compact?:boolean}){
    dispose();keyLight.shadow.map?.dispose();env.dispose();renderer.dispose();renderer.domElement.remove();
   };
  },{scope:host,dependencies:[compact],revertOnUpdate:true});
- return <div className={compact?'coin-mark':'coin-hero'}><div className="coin-stage" ref={host} tabIndex={0} role="img" aria-label={`Silver turtle medallion. ${compact?'Rotates as you scroll. ':'Gently rotates automatically. '}Drag to rotate; returns to its original orientation after two seconds. Arrow keys rotate; Home resets.`}>{failed&&<img src="/campaign/turtle-coin-fallback.svg" alt="Silver turtle medallion"/>}</div>{!compact&&<p className="coin-instruction">Drag to explore</p>}</div>;
+ return <div className={compact?'coin-mark':'coin-hero'}><div className="coin-stage" ref={host} tabIndex={0} role="img" aria-label={`Silver turtle medallion. ${compact?'Rotates as you scroll. ':'Gently rotates automatically. '}Drag to rotate; returns to its original orientation within two seconds of release. Arrow keys rotate; Home resets.`}>{failed&&<img src="/campaign/turtle-coin-fallback.svg" alt="Silver turtle medallion"/>}</div>{!compact&&<a className="coin-instruction" href="/collections">Shop now</a>}</div>;
 }

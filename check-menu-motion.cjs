@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript'),{JSDOM}=require('jsdom');
+const dom=new JSDOM('<dialog id="menu"><div class="menu-top">Menu</div><nav><a>Shop</a><a>About</a><button>Query</button></nav></dialog>',{pretendToBeVisual:true});
+global.window=dom.window;global.document=dom.window.document;global.getComputedStyle=dom.window.getComputedStyle;
+const compiled=ts.transpileModule(fs.readFileSync('src/menu-motion.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const exported={};new Function('require','exports',compiled)(require,exported);
+const {gsap}=require('gsap'),menu=document.querySelector('dialog');
+const reveal=exported.revealMenu(menu);gsap.ticker.sleep();
+assert(reveal.timeline.duration()>=.95);reveal.timeline.progress(.25);assert.notEqual(menu.style.clipPath,'inset(0 0 0% 0)');
+reveal.timeline.progress(1);assert.equal(menu.querySelector('a').style.opacity,'1');
+reveal.cancel();assert.equal(menu.style.clipPath,'');assert.equal(menu.querySelector('a').style.opacity,'');
+const reduced=exported.revealMenu(menu,true);assert(!reduced.timeline);reduced.cancel();gsap.ticker.sleep();dom.window.close();
+console.log('Passed: real GSAP menu reveal, stagger, context cleanup and reduced-motion bypass.');

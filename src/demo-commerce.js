@@ -198,18 +198,18 @@
     host.innerHTML=`<div class="address-layout"><div class="address-main"><h2>Delivery address</h2>
       ${!u?'<p class="address-signin">Already have an account? <button type="button" data-address-signin>Sign in for saved addresses</button></p>':''}
       <label class="commerce-field address-saved">Saved addresses<select id="page-saved-address"><option value="new">Enter a new address</option>${saved.map((entry,i)=>`<option value="${i}"${a.pincode===entry.pincode&&streetText(a)===streetText(entry)?' selected':''}>${esc(entry.name)} · ${esc(streetText(entry))}, ${esc(entry.city)}${i===0?' · Default':''}</option>`).join('')}</select></label>
-      <form id="address-page-form"><div class="address-fields">
+      <form id="address-page-form" novalidate><div class="address-fields">
         ${input('name','Recipient name',`autocomplete="shipping name" maxlength="80" value="${esc(a.name||u?.name||'')}"`)}
         ${input('mobile','Mobile number',`type="tel" inputmode="tel" autocomplete="shipping tel-national" pattern="[6-9][0-9]{9}" maxlength="10" value="${esc(a.mobile||u?.mobile||'')}"`)}
         ${input('state','State',`autocomplete="shipping address-level1" maxlength="80" value="${esc(a.state)}"`)}
-        ${input('city','City / town',`autocomplete="shipping address-level2" maxlength="80" value="${esc(a.city)}"`)}
         ${input('pincode','PIN code',`inputmode="numeric" autocomplete="shipping postal-code" pattern="[1-9][0-9]{5}" maxlength="6" aria-describedby="postal-status" value="${esc(a.pincode)}"`)}
+        ${input('city','City / town',`autocomplete="shipping address-level2" maxlength="80" value="${esc(a.city)}"`)}
         <p id="postal-status" class="postal-status" role="status" aria-live="polite">Enter your PIN to fill state and city. You can edit both.</p>
         ${input('house','Flat / house',`autocomplete="shipping address-line1" maxlength="100" value="${esc(a.house||(!a.area?a.street:''))}"`)}
         ${input('street','Street',`autocomplete="shipping address-line2" maxlength="120" value="${esc(a.house?a.street:'')}"`)}
         ${input('area','Area / locality',`autocomplete="shipping address-line3" maxlength="100" value="${esc(a.area)}"`)}
       </div><label class="commerce-checkbox"><input type="checkbox" name="saveAddress" checked> Save as my default address on this device</label>
-      ${failure}<button class="commerce-primary address-continue" type="submit">Continue to payment <span aria-hidden="true">→</span></button>
+      <div class="address-alert" role="alert" hidden><strong>One more detail.</strong><p></p><button type="button" data-dismiss-address-alert>Got it</button></div>${failure}<button class="commerce-primary address-continue" type="submit">Continue to payment</button>
       <p class="address-privacy">${u?'Addresses are saved in this browser.':'Sign in to save this address. You can fill it in first.'}</p></form></div>
       <aside class="address-summary" aria-label="Order summary"><h2>Your selection</h2>${orderItems(activeItems())}<dl class="order-totals"><dt>Subtotal</dt><dd>${money(activeTotal())}</dd><dt>Delivery</dt><dd>Complimentary</dd><dt>Total</dt><dd>${money(activeTotal())}</dd></dl><p>50 ml · Extrait de Parfum</p><a href="/cart">Edit your bag</a></aside></div>`;
   }
@@ -332,7 +332,15 @@
   }
 
   function checkoutSubmit(event){
-    event.preventDefault();const form=event.target;if(!form.reportValidity())return;
+    event.preventDefault();const form=event.target;
+    if(form.id==='address-page-form'){
+      const invalid=form.querySelector('input:invalid');
+      if(invalid){
+        const alert=form.querySelector('.address-alert'),label=invalid.closest('label').childNodes[0].textContent.trim();
+        alert.querySelector('p').textContent=invalid.validity.valueMissing?'Please fill in '+label.toLowerCase()+'.':'Please check your '+label.toLowerCase()+'.';
+        alert.hidden=false;invalid.setAttribute('aria-invalid','true');invalid.focus();return;
+      }
+    }else if(!form.reportValidity())return;
     try{
       const data=Object.fromEntries(new FormData(form));
       if(form.id==='buynow-mobile-form'){

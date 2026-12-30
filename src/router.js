@@ -26,6 +26,7 @@
     return {...route,category,filter};
   }
   function closeMenus(){
+    const primary=document.getElementById('primary-menu');if(primary?.open)primary.close();document.querySelector('.primary-menu-toggle')?.setAttribute('aria-expanded','false');
     const u=document.getElementById('utility-menu'),c=document.getElementById('collection-popover'),m=document.getElementById('menu');
     if(u)u.hidden=true;if(c)c.hidden=true;if(m)m.setAttribute('aria-expanded','false');
   }
@@ -46,7 +47,7 @@
     const product=perfumes.find(p=>p.slug===route.productSlug);
     const index=product?perfumes.indexOf(product):transitionIndex++%descriptions.length;
     sentence.textContent=descriptions[index];splash.hidden=false;main.setAttribute('aria-busy','true');
-    holdTimer=setTimeout(()=>{splash.classList.add('is-leaving');exitTimer=setTimeout(endTransition,170);},380);
+    holdTimer=setTimeout(()=>{splash.classList.add('is-leaving');exitTimer=setTimeout(endTransition,170);},1500);
   }
   listen(motion,'change',endTransition);listen(window,'pagehide',endTransition);
   function commit(url){
@@ -141,9 +142,25 @@
   listen(searchDialog,'close',()=>{searchReveal?.cancel();searchReveal=null;searchBtn?.focus({preventScroll:true})});
   listen(motion,'change',()=>searchReveal?.cancel());
   const menuBtn=document.getElementById('menu');if(menuBtn)menuBtn.onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
-  listen(document,'click',event=>{if(!event.target.closest('.hero-nav'))closeMenus()});
+  const primary=document.getElementById('primary-menu');let menuMotion;
+  listen(document,'click',event=>{
+    const toggle=event.target.closest('.primary-menu-toggle');
+    if(toggle){
+      if(primary.open){primary.close();return}
+      primary.showModal();toggle.setAttribute('aria-expanded','true');
+      menuMotion?.cancel();
+      if(window.ulkaRevealMenu)menuMotion=window.ulkaRevealMenu(primary,motion.matches);
+      else if(!motion.matches&&primary.animate)menuMotion=primary.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(-10px)'},{clipPath:'inset(0)',transform:'translateY(0)'}],{duration:950,easing:'cubic-bezier(.16,1,.3,1)'});
+      return;
+    }
+    if(event.target.closest('[data-menu-query]')){primary.close();document.querySelector('[data-open-query]')?.click();return}
+    if(event.target===primary)primary.close();
+    if(!event.target.closest('.hero-nav')&&!event.target.closest('#primary-menu'))closeMenus();
+  });
+  listen(primary,'close',()=>{menuMotion?.cancel();document.querySelector('.primary-menu-toggle')?.setAttribute('aria-expanded','false')});
+  listen(motion,'change',()=>menuMotion?.cancel());
   listen(window,'keydown',event=>{if(event.key==='Escape'){closeMenus();endTransition()}});
-  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){searchReveal?.cancel();endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
+  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){menuMotion?.cancel();searchReveal?.cancel();endTransition();splash.remove();listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
   window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
   if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   commit(readURL());

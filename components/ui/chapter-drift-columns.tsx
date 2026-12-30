@@ -58,7 +58,7 @@ export function ChapterDriftColumns(){
     <p className="faq-answer">{chapter.right.map(line=><span key={line} data-line="right">{line}</span>)}</p>
    </div>)}
   </div>
-  <div className="faq-closing" data-end><h2><span data-sentence>Your signature.</span><span data-sentence>Every detail considered.</span></h2><p data-sentence>Need help choosing? We’re here to answer your questions.</p><button type="button" data-sentence onClick={()=>document.getElementById('query-tab')?.click()}>Ask ULKA <span aria-hidden="true">↗</span></button></div>
+  <div className="faq-closing" data-end><h2><span data-sentence>Your signature.</span><span data-sentence>Every detail considered.</span></h2><p data-sentence>Need help choosing? We’re here to answer your questions.</p><button type="button" data-sentence onClick={()=>document.querySelector<HTMLButtonElement>('[data-open-query]')?.click()}>Ask ULKA</button></div>
  </section>;
 }
 export default ChapterDriftColumns;

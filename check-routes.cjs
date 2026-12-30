@@ -34,7 +34,7 @@ function changeHistory(t,direction){return new Promise((resolve,reject)=>{
 function assertRoute(t,route){
  assert.equal(t.w.location.pathname,route);assert.equal(t.d.querySelectorAll('main .product').length,expected[route]);
  assert.equal(t.w.__lastScrollTop,0);assert.equal(t.d.querySelectorAll('main section[hidden]').length,0);
- const nav=t.d.querySelector('header .editorial-nav');assert.deepEqual([...nav.querySelectorAll('a')].map(a=>a.textContent),['Shop','About','Collections']);
+ const nav=t.d.querySelector('header .editorial-nav');assert(nav.querySelector('.primary-menu-toggle'));assert.deepEqual([...t.d.querySelectorAll('#primary-menu nav a')].map(a=>a.textContent),['Shop','About','Collections']);
  if(route==='/'){assert(t.d.querySelector('main .hero.interior-hero'));assert(t.d.querySelector('#orbit-hero-root'));assert(t.d.querySelector('#faq-root'));assert(!t.d.querySelector('.gender-editorial'))}
  else{assert(!t.d.querySelector('main .hero'))}
  if(route==='/about'){assert(t.d.querySelector('main #story'));assert(!t.d.querySelector('main #collection'))}
@@ -70,7 +70,7 @@ function assertRoute(t,route){
  click(t.d,'#search-results a');assert.equal(t.w.location.pathname,'/product/oeno-water');
 
  t.w.ulkaRouter.navigate('/unisex');t.w.ulkaRouter.navigate('/about');await changeHistory(t,'back');assertRoute(t,'/unisex');await changeHistory(t,'forward');assertRoute(t,'/about');
- assert.equal(t.d.querySelector('.nav-logo img').alt,'ULKA');
+ assert.equal(t.d.querySelector('.nav-logo .editorial-wordmark img').alt,'ULKA');
  assert(!t.d.querySelector('.nav-logo').textContent.includes('.'));
  for(const destination of ['/unisex','/collections?collection=Warm','/about','/']){
   t.w.ulkaRouter.navigate(destination);assert.equal(t.w.location.pathname+t.w.location.search,destination);

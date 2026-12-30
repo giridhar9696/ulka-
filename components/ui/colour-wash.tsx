@@ -1,5 +1,4 @@
 "use client";
-import "@fontsource/audiowide/400.css";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 

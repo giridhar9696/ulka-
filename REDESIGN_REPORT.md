@@ -130,3 +130,23 @@ Validation includes the existing through-cut front/back geometry checks, idle fl
 - Wishlist now uses the generated perfume-glass atmosphere image; Cart uses the architectural interior image, with separate positioning and dark overlays.
 - Verified desktop and 390px mobile rendering, centered search and live PIN autofill for 524101 (Andhra Pradesh / Gudur). Automated checks cover field order, legacy/saved addresses, separate-field persistence, guest sign-in draft retention, payment review, quantity preservation, stale lookups, manual fallback, route departure cancellation, empty bags and reduced-motion search. Production build and targeted existing route, bag, personal-page, photo-transition and WhatsApp checks pass.
 - Physical mobile hardware and the full legacy aggregate suite were not retested. PIN locality data depends on a third-party service; manual entry stays available.
+
+## Navigation, coin and address polish
+
+- Replaced the three header links with an accessible native-dialog burger menu and a 480 ms reveal. Search, wishlist and bag use line icons with accessible names and a small bag count. Raise a query is inside the menu; the side tab is hidden. Menu links retain routing and native Escape/focus handling.
+- Restored the confirmed clean Manrope lettering behind VANILLA, OENO and CANDY. Header ULKA prefers Helvetica Neue UltraLight / Helvetica Neue at weight 100, with Segoe UI Light and sans fallbacks. No licensed Helvetica font was available locally; an exact cross-platform match requires the webfont. Light-page wordmark stays black.
+- Broadened and rounded the coin rim, lightened its polished grey material, and replaced the single-axis turn with smoothly blended multi-axis motion with randomized direction seeds each cycle. Manual drag, two-second delayed return, keyboard control and reduced motion remain supported. Shop now links to Collections.
+- Unified the requested FAQ, Wishlist, Cart and address actions as text-only buttons. Cart's Continue exploring now has a button treatment.
+- Put PIN beside State. Added local state/union-territory prefix suggestions after 300 ms, with keyboard selection and route/outside dismissal. Address validation uses a minimal floating alert and focuses the first invalid field.
+- Page transitions hold for 1.5 seconds, then fade for 170 ms; the route mounts while covered. Reduced motion retains immediate navigation.
+- Validation: production build/TypeScript; targeted geometry, drag return, route transitions, suggestions/debounce/keyboard, validation alert, saved addresses/PIN races/payment, personal pages, brand intro, bag and WhatsApp checks. Browser verified menu/query, state suggestions, alert, clean lettering, and 390px mobile icon header/coin without overflow. ECC browser connection was busy; the available browser was used for visual checks.
+- Changes are local. No production deployment or physical-device testing in this pass.
+
+## Reference wordmark, cinematic menu and mobile release
+
+- Restored the supplied-reference-style vector ULKA lettering in the header, with black lettering on light pages. The logo is a vector interpretation of the reference, not a newly licensed font.
+- GSAP scopes a 0.95-second downward clip reveal and a softly staggered menu entrance to a context, reverted on close, navigation, preference changes and disposal. Used cinematic-gsap-lenis-motion-system easing and choreography without adding global scroll behavior.
+- State opens all 36 states/union territories on focus or click, before typing. Prefix filtering retains the 300 ms delay, keyboard navigation, clearing and manual PIN override behavior.
+- Coin return now completes in two seconds total: 0.85-second pause plus 1.15-second eased return. Polished metal uses roughness 0.13, clearcoat and a broader 64-by-512-segment rounded rim. Hollow front/back design is retained.
+- Mobile collection, wishlist and About bottle groups use three columns with no sideways scrolling. Compact cards retain names, prices, photo controls and stacked 44px shopping actions. Verified all three cards share the same top coordinate at 390px and stay within the viewport.
+- Build/TypeScript and targeted menu GSAP cleanup/reduced motion, initial state list, filtering/keyboard, address/PIN/payment, routes, coin geometry/return, intro, transitions and personal-page checks pass. Browser verified initial dropdown, menu reveal, wordmark and mobile row. Physical mobile hardware and the full legacy aggregate were not retested.
