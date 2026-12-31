@@ -53,6 +53,14 @@
     "navigation": false
   },
   {
+    "path": "/admin/login",
+    "page": "admin-login",
+    "label": "Admin sign in",
+    "icon": "collections",
+    "title": "Admin sign in — ULKA",
+    "navigation": false
+  },
+  {
     "path": "/admin",
     "page": "admin",
     "label": "Admin preview",

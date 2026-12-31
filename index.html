@@ -1,5 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover ULKA. Three unisex 50 ml Extrait de Parfum signatures in a black and white collection."><title>ULKA — Beyond Fashion</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant+Garamond:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&display=swap"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/navigation.css"><link rel="stylesheet" href="/src/hero-navigation.css"><link rel="stylesheet" href="/src/hero-video.css"><link rel="stylesheet" href="/src/brand-intro.css"><link rel="stylesheet" href="/src/routing.css"><link rel="stylesheet" href="/src/redesign.css"><link rel="stylesheet" href="/src/commerce.css"><script data-ulka-intro-bootstrap>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover ULKA. Three unisex 50 ml Extrait de Parfum signatures in a black and white collection."><title>ULKA — Beyond Fashion</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant+Garamond:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&display=swap"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/navigation.css"><link rel="stylesheet" href="/src/hero-navigation.css"><link rel="stylesheet" href="/src/hero-video.css"><link rel="stylesheet" href="/src/brand-intro.css"><link rel="stylesheet" href="/src/routing.css"><link rel="stylesheet" href="/src/redesign.css"><link rel="stylesheet" href="/src/commerce.css"><style>html[data-admin-entry] body>.hero-nav,html[data-admin-entry] body>footer,html[data-admin-entry] body>.announcement-bar{display:none!important}html[data-admin-entry] #main-content{padding:0!important}</style><script data-ulka-intro-bootstrap>
 (() => {
+ if(location.pathname.startsWith('/admin'))document.documentElement.dataset.adminEntry='true';
  window.ulkaIntroOwnsEntry=true;
  window.ulkaIntroEligible=location.pathname==='/' && performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(window.ulkaIntroEligible)document.documentElement.dataset.entry='waiting';
@@ -28,6 +29,7 @@
   <div class="address-heading"><h1 id="address-title">Where shall we send it?</h1><p>Your signature, delivered to your door.</p></div>
   <div id="address-page-content"></div>
 </section>
+</template><template id="page-admin-login"><section id="admin-root" aria-label="ULKA admin sign in"><noscript>Enable JavaScript to sign in.</noscript></section>
 </template><template id="page-admin"><section id="admin-root" aria-label="ULKA admin preview"><noscript>Enable JavaScript to open the admin preview.</noscript></section>
 </template><template id="page-product"><section class="product-page-wrap" id="product-page-root" aria-live="polite"></section>
 </template><script data-ulka-storefront>
@@ -1041,7 +1043,7 @@ setInterval(()=>{
 })();
 
 </script><script data-ulka-router>
-window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title":"ULKA — Beyond Fashion"},{"path":"/about","page":"about","label":"About","icon":"about","title":"About — ULKA"},{"path":"/collections","page":"collections","label":"Collections","icon":"collections","title":"Collections — ULKA"},{"path":"/unisex","page":"unisex","label":"Unisex","icon":"unisex","title":"Unisex Perfumes — ULKA","category":"Unisex"},{"path":"/wishlist","page":"wishlist","label":"Wishlist","icon":"collections","title":"Wishlist — ULKA","navigation":false},{"path":"/cart","page":"cart","label":"Cart","icon":"collections","title":"Your bag — ULKA","navigation":false},{"path":"/checkout/address","page":"address","icon":"collections","label":"Delivery address","title":"Delivery address — ULKA","navigation":false},{"path":"/admin","page":"admin","label":"Admin preview","icon":"collections","title":"Admin preview — ULKA","navigation":false}];
+window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title":"ULKA — Beyond Fashion"},{"path":"/about","page":"about","label":"About","icon":"about","title":"About — ULKA"},{"path":"/collections","page":"collections","label":"Collections","icon":"collections","title":"Collections — ULKA"},{"path":"/unisex","page":"unisex","label":"Unisex","icon":"unisex","title":"Unisex Perfumes — ULKA","category":"Unisex"},{"path":"/wishlist","page":"wishlist","label":"Wishlist","icon":"collections","title":"Wishlist — ULKA","navigation":false},{"path":"/cart","page":"cart","label":"Cart","icon":"collections","title":"Your bag — ULKA","navigation":false},{"path":"/checkout/address","page":"address","icon":"collections","label":"Delivery address","title":"Delivery address — ULKA","navigation":false},{"path":"/admin/login","page":"admin-login","label":"Admin sign in","icon":"collections","title":"Admin sign in — ULKA","navigation":false},{"path":"/admin","page":"admin","label":"Admin preview","icon":"collections","title":"Admin preview — ULKA","navigation":false}];
 // History routing mounts one page fragment; shared store/dialogs/query tab stay alive.
 (() => {
   window.ulkaRouter?.dispose();
@@ -1107,7 +1109,7 @@ window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title
     main.dataset.page=currentRoute.page;main.setAttribute('aria-label',currentRoute.label);
     document.body.dataset.screen=currentRoute.page==='home'?'home':currentRoute.page==='about'?'about':'shop';
     document.body.dataset.route=currentRoute.path;
-    document.body.classList.toggle('admin-route',currentRoute.page==='admin');
+    document.body.classList.toggle('admin-route',currentRoute.page==='admin'||currentRoute.page==='admin-login');
     document.body.classList.toggle('personal-route',['wishlist','cart'].includes(currentRoute.page));
     window.ulkaPageConfig={category:currentRoute.category,fixedCategory:currentRoute.page==='unisex',featured:currentRoute.page==='home'};
     if(currentRoute.page==='product'){
@@ -1138,6 +1140,7 @@ window.ulkaRoutes=[{"path":"/","page":"home","label":"Home","icon":"home","title
     const base=standalone?readURL():location.href;
     const url=new URL(path,base);
     if(!standalone&&url.origin!==location.origin)return;
+    if(!standalone&&url.pathname.startsWith('/admin')!==location.pathname.startsWith('/admin')){location.assign(url.href);return}
     const target=clean(url.pathname)+url.search;
     if(currentKey!==target)history[replace?'replaceState':'pushState']({...(history.state&&typeof history.state==='object'?history.state:{}),ulkaRoute:target},'',href(target));
     commit(url);

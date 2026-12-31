@@ -1,6 +1,6 @@
 # ULKA admin dashboard — proposed scope
 
-Status: owner selected a dashboard preview first, single-owner concept, no courier accounts and payment integration later. The supplied Corbel component now guides the theme and motion. A local preview is implemented at `/admin`, linked from the footer; no shared backend, live login, booking or payment integration is claimed.
+Status: owner selected a dashboard preview first, single-owner concept, no courier accounts and payment integration later. The supplied Corbel component guides the theme and motion. The preview is implemented at `/admin`, linked from the footer. A subsequent owner request adds server-side sign-in at `/admin/login`, protected sessions and logout; operational data remains browser-local, with booking and payment integrations deferred. See `ADMIN_LOGIN.md` for the authentication release.
 
 ## Current website
 

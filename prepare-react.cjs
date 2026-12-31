@@ -5,7 +5,7 @@ let source=fs.readFileSync('src/layout.html','utf8');
 const nav='<nav class="editorial-nav" aria-label="Main navigation"><button type="button" class="primary-menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="primary-menu" aria-expanded="false"><span></span><span></span></button></nav>';
 source=source.replace('<!--PRIMARY_NAV-->',nav);
 const css=['styles','navigation','hero-navigation','hero-video','brand-intro','routing','redesign','commerce'].map(name=>'<link rel="stylesheet" href="/src/'+name+'.css">').join('');
-source=source.replace('<!--HEAD-->',css+'<script data-ulka-intro-bootstrap>\n'+fs.readFileSync('src/brand-intro-bootstrap.js','utf8')+'\n</script>');
+source=source.replace('<!--HEAD-->',css+'<style>html[data-admin-entry] body>.hero-nav,html[data-admin-entry] body>footer,html[data-admin-entry] body>.announcement-bar{display:none!important}html[data-admin-entry] #main-content{padding:0!important}</style><script data-ulka-intro-bootstrap>\n'+fs.readFileSync('src/brand-intro-bootstrap.js','utf8')+'\n</script>');
 const catalog=fs.readFileSync('src/shared/catalog.html','utf8');
 const pages=[...routes,{page:'product'}].map(r=>'<template id="page-'+r.page+'">'+fs.readFileSync('src/pages/'+r.page+'.html','utf8').replace('<!--CATALOG-->',()=>catalog)+'</template>').join('');
 source=source.replace('<!--PAGES-->',pages);

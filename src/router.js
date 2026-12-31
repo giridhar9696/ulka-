@@ -63,7 +63,7 @@
     main.dataset.page=currentRoute.page;main.setAttribute('aria-label',currentRoute.label);
     document.body.dataset.screen=currentRoute.page==='home'?'home':currentRoute.page==='about'?'about':'shop';
     document.body.dataset.route=currentRoute.path;
-    document.body.classList.toggle('admin-route',currentRoute.page==='admin');
+    document.body.classList.toggle('admin-route',currentRoute.page==='admin'||currentRoute.page==='admin-login');
     document.body.classList.toggle('personal-route',['wishlist','cart'].includes(currentRoute.page));
     window.ulkaPageConfig={category:currentRoute.category,fixedCategory:currentRoute.page==='unisex',featured:currentRoute.page==='home'};
     if(currentRoute.page==='product'){
@@ -94,6 +94,7 @@
     const base=standalone?readURL():location.href;
     const url=new URL(path,base);
     if(!standalone&&url.origin!==location.origin)return;
+    if(!standalone&&url.pathname.startsWith('/admin')!==location.pathname.startsWith('/admin')){location.assign(url.href);return}
     const target=clean(url.pathname)+url.search;
     if(currentKey!==target)history[replace?'replaceState':'pushState']({...(history.state&&typeof history.state==='object'?history.state:{}),ulkaRoute:target},'',href(target));
     commit(url);

@@ -1,5 +1,11 @@
 # ULKA approved redesign
 
+## Premium owner login release
+
+Added `/admin/login` with ULKA's existing perfume-glass image, serif heading, restrained charcoal controls and responsive ivory form. Server-side Vercel login checks a salted scrypt password hash; JOSE verifies one-hour owner sessions in a Secure/HttpOnly/SameSite cookie. Vercel middleware guards admin documents and the React boundary checks the session before mounting the dashboard. Sign out replaces Back to store; all dashboard-to-public-store links have been removed. Server configuration stays in sensitive Vercel variables; local `.env.local` is ignored and client bundles were checked for credential/secret leakage.
+
+Authentication regression tests cover valid/invalid credentials, expiry, origin checks, input bounds, throttling, logout, middleware redirects and missing configuration. Build/TypeScript, admin-preview, route and storefront checks pass. The deployed Vercel Firewall rule limits login attempts per IP and excludes session checks/logout. Desktop1440 and mobile390 screenshots were visually inspected using the design skill's headless browser; the existing local development server could not be reached by the ECC browser, so live interaction checks follow deployment. Physical devices, MFA, password recovery, multiple staff and the full legacy aggregate are outside this pass. See `ADMIN_LOGIN.md` for implementation, local development and session limitations.
+
 ## Corbel-style admin preview
 
 Local preview: http://127.0.0.1:5174/admin — also reachable through **Admin console** in the footer.
