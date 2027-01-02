@@ -207,3 +207,6 @@ body:not([data-screen=home]):not(.personal-route) .hero-nav .editorial-wordmark 
  .collection .card-photo-controls{gap:0;bottom:0}.collection .card-photo-controls button{width:40px;height:38px}
  .about-fragrances{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.about-signatures .about-fragrances article{padding:4px}.about-fragrances img{padding:0!important}.about-fragrances h3{font-size:17px;margin-top:16px}.about-fragrances p{font-size:11px;line-height:1.6}
 }
+
+@media(max-width:639px){.featured-collection .products,.catalogue-grid .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px!important}.featured-collection .product .product-photo,.catalogue-grid .product .product-photo{background:transparent!important}}
+@media(max-width:639px){.featured-collection .product .product-photo img,.catalogue-grid .product .product-photo img{transform:scale(1.45)}}

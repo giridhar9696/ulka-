@@ -228,6 +228,7 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
   );
   const photo = (i: number, leaving: boolean) => (
     <div key={leaving ? `out-${i}-${index}` : `in-${i}`} className={`wash-bottle wash-move absolute inset-0 overflow-visible ${leaving ? "wash-leave" : ""}`} style={{ ["--dir" as string]: dir, animation: moving(leaving ? "wash-card-out" : "wash-card-in", leaving ? 0 : 60) }}>
+      <img src={`/campaign/${["vanilla","water","candy"][i]}-scene.png`} alt="" aria-hidden="true" draggable={false} className="wash-scene" />
       {/* eslint-disable-next-line @next/next/no-img-element -- swapped by hand */}
       <img src={slides[i].src} alt={leaving ? "" : slides[i].alt} draggable={false} className="size-full object-contain bottle-cutout" />
     </div>
@@ -244,8 +245,8 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
       style={{ color: slide.ink ?? "#fff" }}
     >
       {/* The colour: the old one stays underneath while the new one washes across from the side we're heading. */}
-      <div aria-hidden="true" className="absolute inset-0" style={{ background: `url(/campaign/${["vanilla","water","candy"][prev ? prev.index : index]}-scene.png) center/cover` }} />
-      <div key={`wash-${index}`} aria-hidden="true" className="wash-move absolute inset-0" style={{ background: `url(/campaign/${["vanilla","water","candy"][index]}-scene.png) center/cover`, animation: moving(dir > 0 ? "wash-from-right" : "wash-from-left") }} />
+      <div aria-hidden="true" className="absolute inset-0" style={{ background: ["linear-gradient(125deg,#f4e8d3,#c69b6b)","linear-gradient(125deg,#e1f1f7,#77a9bd)","linear-gradient(125deg,#f9dce5,#c989a4)"][prev ? prev.index : index] }} />
+      <div key={`wash-${index}`} aria-hidden="true" className="wash-move absolute inset-0" style={{ background: ["linear-gradient(125deg,#f4e8d3,#c69b6b)","linear-gradient(125deg,#e1f1f7,#77a9bd)","linear-gradient(125deg,#f9dce5,#c989a4)"][index], animation: moving(dir > 0 ? "wash-from-right" : "wash-from-left") }} />
 
       {/* The giant word, clipped top and bottom only. On a phone it sits higher, so the photo only overlaps its foot. */}
       <div className="wash-typography absolute inset-x-0 top-[31%] grid -translate-y-1/2 justify-items-center py-[0.12em] text-[32vw] sm:top-1/2 sm:text-[clamp(6rem,27vw,26rem)] leading-[0.8] font-semibold tracking-[-0.06em] [clip-path:inset(0_-50vw)]">
